@@ -1,0 +1,33 @@
+node_modules
+dist
+*.tsbuildinfo
+
+# Local-only questions (e.g. resume-specific). Never committed or deployed.
+src/data/private-questions.json
+src/data/private-*.json
+
+# Local reference files, not used by the app (the app reads src/data/). Keep out of the repo:
+# the root questions.json is the original full set, including the personal questions.
+/questions.json
+*.pdf
+*.docx
+*.doc
+
+# Local planning notes (mention the personal/resume questions). Stay on this machine only.
+/IMPLEMENTATION.md
+*.local.md
+notes/
+
+# Secrets and local environment
+.env
+.env.*
+*.local
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+npm-debug.log*
+.claude/
