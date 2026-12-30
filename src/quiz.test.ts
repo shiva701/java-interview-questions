@@ -31,19 +31,22 @@ describe('dataset', () => {
   });
   it('scopes', () => {
     const full = questionsForScope('all');
-    // 308 shared questions, plus local-only ones when src/data/private-questions.json exists
-    const total = 308 + privateQuestionCount;
+    // 408 shared questions, plus local-only ones when src/data/private-questions.json exists
+    const total = 408 + privateQuestionCount;
     expect(dataset.questions).toHaveLength(total);
-    // Full test leaves out the 107 "Core Java Q&A" questions always, and MQ (17) + Banking (12) unless ticked
-    const inFullTest = total - 107;
+    // Full test always leaves out "Core Java Q&A" (107) and "React Interview Q&A" (100), and MQ (17) + Banking (12) unless ticked
+    const inFullTest = total - 107 - 100;
     expect(full).toHaveLength(inFullTest - 17 - 12);
     expect(full.some(q => q.category === 'core-java-qa')).toBe(false);
+    expect(full.some(q => q.category === 'react-qa')).toBe(false);
     expect(questionsForScope('core-java-qa')).toHaveLength(107);
+    expect(questionsForScope('react-qa')).toHaveLength(100);
     expect(questionsForScope('backend-essentials')).toHaveLength(31);
     expect(questionsForScope('all', ['ibm-mq'])).toHaveLength(inFullTest - 12);
     expect(questionsForScope('all', ['ibm-mq', 'banking'])).toHaveLength(inFullTest);
-    // Even if someone tries to include it, the never-in-full-test category stays out
-    expect(questionsForScope('all', ['core-java-qa']).some(q => q.category === 'core-java-qa')).toBe(false);
+    // Even if someone tries to include them, the never-in-full-test categories stay out
+    for (const id of ['core-java-qa', 'react-qa'])
+      expect(questionsForScope('all', [id]).some(q => q.category === id)).toBe(false);
     for (const c of dataset.meta.categories) expect(questionsForScope(c.id)).toHaveLength(c.count);
     expect(full.some(q => q.category === 'ibm-mq' || q.category === 'banking')).toBe(false);
     expect(questionsForScope('ibm-mq')).toHaveLength(17);
@@ -147,7 +150,7 @@ describe('reducer', () => {
       type: 'START',
       settings: { scope: 'all', includeCategories: ['banking'], shuffleQuestions: true, shuffleOptions: true },
     });
-    const expected = dataset.questions.length - 107 - 17;
+    const expected = dataset.questions.length - 107 - 100 - 17;
     expect(s.active!.items).toHaveLength(expected);
     expect(s.active!.items.some(i => questionsById.get(i.questionId)!.category === 'banking')).toBe(true);
     s = answerAll(s, () => true);

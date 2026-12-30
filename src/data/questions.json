@@ -1,9 +1,9 @@
 {
   "meta": {
     "title": "Java Full Stack Developer Interview Prep",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "generated": "2026-11-24",
-    "questionCount": 308,
+    "questionCount": 408,
     "categories": [
       {
         "id": "core-java",
@@ -74,6 +74,11 @@
         "id": "core-java-qa",
         "name": "Core Java Q&A (5–8 yrs)",
         "count": 107
+      },
+      {
+        "id": "react-qa",
+        "name": "React Interview Q&A",
+        "count": 100
       }
     ]
   },
@@ -5005,6 +5010,1606 @@
       "answerIndex": 2,
       "explanation": "LTS releases: 8, 11, 17, 21 (and 25). Several features were previews first (e.g. records in 14–15, virtual threads in 19–20) before becoming final.",
       "details": "A quick tour of Java versions, each like a new toolbox upgrade.\n\nJava 8 (LTS): lambdas, streams, Optional, java.time, interface default methods.\nJava 9: modules (JPMS), JShell (try code instantly), List.of() factories.\nJava 10: var for local variable type inference.\nJava 11 (LTS): standard HttpClient, String isBlank, strip, lines and repeat, and running single-file programs with java File.java.\nJava 14: switch expressions (final).\nJava 15: text blocks (\"\"\" multi-line strings).\nJava 16: records and pattern matching for instanceof (final).\nJava 17 (LTS): sealed classes.\nJava 21 (LTS): virtual threads, record patterns, pattern matching for switch, sequenced collections.\n\nMany features were previews in earlier versions before becoming final."
+    },
+    {
+      "id": "q321",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "easy",
+      "question": "What is React and why is it used for building user interfaces?",
+      "options": [
+        "A JavaScript framework for building UIs from templates: you bind the DOM to a model and React syncs changes in both directions",
+        "A JavaScript library for building UIs from components: you describe the UI for a given state and React updates the DOM to match",
+        "A JavaScript library for building UIs from web components: you extend HTMLElement and React schedules updates in the shadow DOM",
+        "A JavaScript framework with built-in routing and data fetching: you define pages and React renders each of them on the server"
+      ],
+      "answerIndex": 1,
+      "explanation": "React is a UI library: components plus declarative rendering. Routing, data fetching and two-way binding are not part of the core.",
+      "details": "Think of ordering food. You say what you want on the plate, not every step the cook must take. React works the same way: you describe what the screen should look like for the current data, and React works out which DOM changes are needed.\n\nUIs are built from components, small functions that return markup and can be nested and reused. When state changes, React calls the components again and updates only what differs.\n\nReact core doesn't include a router or a data-fetching layer; those come from frameworks such as Next.js or separate libraries. Data flows one way, from parent to child, not in both directions."
+    },
+    {
+      "id": "q322",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "What is the Virtual DOM, and how does it help performance?",
+      "options": [
+        "An in-memory copy of the browser's DOM that React reads instead of the real one, so that components never have to re-render",
+        "An in-memory tree of the UI that React compares with the previous one, so that only the DOM nodes that differ are changed",
+        "A detached DOM fragment that React fills in the background, so that the whole page can be swapped in with a single write",
+        "A cache of rendered HTML strings that React compares by hash, so that unchanged components are not called a second time"
+      ],
+      "answerIndex": 1,
+      "explanation": "React renders to lightweight objects, diffs them against the previous render, then applies the minimal DOM changes. Components still re-render; it's the DOM work that is minimized.",
+      "details": "Imagine editing a printed poster. Instead of reprinting it for every change, you compare the new draft with the old one and only fix the words that differ.\n\nReact elements are plain JavaScript objects describing the UI. On an update, React calls your components, compares the new description with the last one, and touches only the DOM nodes that changed.\n\nA common misconception is that the Virtual DOM stops components from re-rendering. It doesn't: your functions still run. It avoids unnecessary DOM changes. The official docs now talk about \"render and commit\" rather than the Virtual DOM."
+    },
+    {
+      "id": "q323",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "easy",
+      "question": "What are React components, and how do function components differ from class components?",
+      "options": [
+        "Both are reusable pieces of UI; functions are stateless and only receive props, while classes are required for state and Effects",
+        "Both are reusable pieces of UI; functions can use Hooks and lifecycle methods, while classes can use Hooks only inside render()",
+        "Both are reusable pieces of UI; functions are re-created as new instances on each render, while classes run only once on mount",
+        "Both are reusable pieces of UI; functions use Hooks for state and Effects, while classes use this.state and lifecycle methods"
+      ],
+      "answerIndex": 3,
+      "explanation": "Since Hooks (React 16.8) function components can do nearly everything classes can. The React docs recommend functions for new code.",
+      "details": "A component is like a LEGO brick: a small piece you can reuse and combine into something bigger.\n\nA function component is a JavaScript function that takes props and returns JSX. It uses Hooks such as useState and useEffect. A class component extends React.Component, returns JSX from render(), stores state in this.state and uses methods like componentDidMount.\n\n\"Function components are stateless\" was true before Hooks arrived in 2019, but not anymore. Classes still work, and are still needed for writing an Error Boundary yourself. Hooks can't be called in classes."
+    },
+    {
+      "id": "q324",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "easy",
+      "question": "What is JSX, and why do we use it in React?",
+      "options": [
+        "A syntax extension that lets you write markup in JavaScript; a build step compiles it into function calls that create React elements",
+        "A template language that lets you write HTML in JavaScript; the browser parses it at runtime and creates real DOM nodes from it",
+        "A typed superset of JavaScript that adds HTML tags; the TypeScript compiler checks it and turns it into HTML template strings",
+        "A syntax extension that lets you write JavaScript in HTML files; React evaluates it at runtime with a sandboxed interpreter"
+      ],
+      "answerIndex": 0,
+      "explanation": "JSX compiles to jsx() (or createElement()) calls that return plain objects. It's optional, but keeps markup and logic together.",
+      "details": "JSX is like shorthand. You write <h1>Hello</h1>, and a build tool rewrites it as a normal function call before the browser ever sees it.\n\nThe call returns a React element: a small object that describes what to show. It is not a DOM node and not an HTML string.\n\nYou can use React without JSX by calling createElement yourself, but JSX is easier to read and nest. It is stricter than HTML: tags must be closed, a component returns one root (or a Fragment), and most attributes are camelCase, such as className. React 19 requires the modern JSX transform."
+    },
+    {
+      "id": "q325",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "easy",
+      "question": "What are props, and how does data flow between components?",
+      "options": [
+        "Read-only inputs passed from parent to child; a child sends data back by returning a new props object from its render function",
+        "Mutable inputs shared by parent and child; a child changes data by assigning to its props, which then re-renders the parent",
+        "Read-only inputs passed from parent to child; a child asks for changes by calling a function that the parent passed down as a prop",
+        "Mutable inputs copied from parent to child; a child can update its own copy with a setter without affecting what the parent sees"
+      ],
+      "answerIndex": 2,
+      "explanation": "Props flow down; events (callbacks) flow up. A component must never mutate its props.",
+      "details": "Props are like a letter from a parent to a child. The child can read it but shouldn't scribble on it. To ask for something different, the child calls the parent, using a phone number (a callback) that came with the letter.\n\nIn code: <Child name=\"Asha\" onRename={setName} />. The child reads name and calls onRename(\"Ravi\"). The parent updates its state and re-renders the child with a new prop.\n\nAssigning to props breaks the rule that components must be pure, and it does not trigger a re-render."
+    },
+    {
+      "id": "q326",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "easy",
+      "question": "What is state, and how is it different from props?",
+      "options": [
+        "State is a component's own memory, changed by direct assignment; props are passed in by the parent and changed through a setter",
+        "State is a component's own memory, changed through its setter; props are passed in by the parent and are read-only to the component",
+        "State is shared by all instances of a component; props belong to a single instance and are reset to defaults on each re-render",
+        "State is passed in by the parent on mount; props are created inside the component and are kept between renders by React itself"
+      ],
+      "answerIndex": 1,
+      "explanation": "State is private to each component instance and updating it triggers a re-render. Props come from outside.",
+      "details": "Props are like the instructions a waiter receives. State is the waiter's own notepad.\n\nState declared with useState belongs to one instance of a component on screen. Render the component twice and each copy has its own separate state. Calling the setter tells React to render again with the new value.\n\nAssigning to a state variable directly doesn't trigger a re-render, and the change is lost on the next one. Props come from the parent, and the component must not modify them."
+    },
+    {
+      "id": "q327",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "Which statement about lifecycle methods in class components is correct?",
+      "options": [
+        "componentDidMount runs before the first render, componentDidUpdate after every render, and componentWillUnmount after removal",
+        "componentDidMount runs after the first commit, componentDidUpdate after later commits, and componentWillUnmount before removal",
+        "componentDidMount runs after every commit, componentDidUpdate only when props change, and componentWillUnmount before removal",
+        "componentDidMount runs after the constructor, componentDidUpdate before each commit, and componentWillUnmount on every re-render"
+      ],
+      "answerIndex": 1,
+      "explanation": "The three phases are mounting, updating and unmounting. In function components, useEffect with a cleanup covers most of these uses.",
+      "details": "Think of a shop. Opening day is mounting, rearranging the shelves is updating, and closing down is unmounting.\n\ncomponentDidMount runs once the component is on the screen, a common place to start subscriptions or fetch data. componentDidUpdate runs after re-renders caused by new props or state, but not after the first render. componentWillUnmount runs just before the component is removed, so you can clean up.\n\nOlder methods such as componentWillMount are now UNSAFE_ methods and shouldn't be used in new code."
+    },
+    {
+      "id": "q328",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "What does the useState() Hook do, and what does its setter do when called?",
+      "options": [
+        "It adds a state variable to a component; the setter changes the variable at once, and the next line of code reads the new value",
+        "It adds a state variable to a component; the setter queues a re-render, and the variable in the current render keeps its old value",
+        "It adds a state variable to a component; the setter merges an object into the old one, and it re-renders only if a key was added",
+        "It adds a state variable to a module; the setter changes it for all instances, and each of them re-renders with the new value"
+      ],
+      "answerIndex": 1,
+      "explanation": "State behaves like a snapshot: after setCount(count + 1), count is unchanged until the next render. Objects are replaced, not merged.",
+      "details": "Each render is like a photograph. Calling setCount doesn't change the photo you're holding; it asks React to take a new one.\n\nSo setCount(count + 1); console.log(count) prints the old value. If the next state depends on the previous one, pass a function: setCount(c => c + 1).\n\nUnlike this.setState in classes, the useState setter replaces the value. For objects, copy the old one first: setUser({ ...user, name }). If the new value is the same as the old one (Object.is), React skips the re-render."
+    },
+    {
+      "id": "q329",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "What is useEffect() for, according to the current React docs?",
+      "options": [
+        "Transforming props and state into the values a component displays, such as filtered lists, totals or formatted dates",
+        "Running the logic for a user's action, such as sending a form or showing a notification after a button was clicked",
+        "Synchronizing a component with an external system, such as a subscription, timer, browser API or network connection",
+        "Running code before a component renders, such as reading storage or loading data that the first render depends on"
+      ],
+      "answerIndex": 2,
+      "explanation": "Effects connect React to things outside it. Derived values belong in rendering, and user actions belong in event handlers.",
+      "details": "An Effect is like plugging in a lamp when you enter a room and unplugging it when you leave. It keeps something outside React in step with what's on the screen.\n\nGood uses: opening a chat connection, adding a window listener, starting a timer, controlling a non-React widget. Return a cleanup function to undo it.\n\nThe docs page \"You Might Not Need an Effect\" warns against two common misuses. Values you can calculate from props or state should be calculated while rendering. Code that runs because the user clicked something belongs in the event handler. Effects run after the commit, never before the render."
+    },
+    {
+      "id": "q330",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "easy",
+      "question": "What does one-way data flow mean in React?",
+      "options": [
+        "Data passes from child to parent through props, and a parent affects the child only by reading its state through a ref",
+        "Data passes from parent to child through props, and a child affects the parent only by calling a handler it was given",
+        "Data passes between parent and child in both directions, and React resolves conflicts by keeping the latest change",
+        "Data passes from the store to every component at once, and a component affects others only by dispatching an action"
+      ],
+      "answerIndex": 1,
+      "explanation": "Because data only flows down, you can trace any value on screen up to the component that owns it.",
+      "details": "Water flows down a waterfall, not up. In React, data flows down from parent to child in the same way.\n\nIf a child needs to change something the parent owns, the parent passes a function down, and the child calls it. The parent updates its state, and new data flows down again.\n\nThis makes bugs easier to find: when a value is wrong, look at the component that owns the state. The store-and-dispatch description is Redux, which is a pattern built on top, not what one-way data flow in React means."
+    },
+    {
+      "id": "q331",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "What is React reconciliation?",
+      "options": [
+        "Comparing the newly rendered element tree with the real DOM to find nodes that other scripts have changed",
+        "Combining several state updates from one event handler into a single render to save repeated DOM work",
+        "Comparing the newly rendered element tree with the previous one to work out which changes the DOM needs",
+        "Matching server-rendered HTML with the client's components to attach event handlers to existing nodes"
+      ],
+      "answerIndex": 2,
+      "explanation": "Reconciliation is the diff between two renders. Merging updates is batching, and matching server HTML is hydration.",
+      "details": "It's like a \"spot the difference\" puzzle. React has yesterday's picture and today's picture, and it circles only the differences.\n\nAfter your components run, React compares the new tree of elements with the one from the previous render. It then commits just the needed changes to the DOM.\n\nNote what it doesn't do: React doesn't read the real DOM and compare against it. If another script changes a node React manages, React won't notice, and later updates can go wrong. Batching and hydration are related ideas, but they are separate steps."
+    },
+    {
+      "id": "q332",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "What is the difference between controlled and uncontrolled components?",
+      "options": [
+        "Controlled inputs get their value from React state via props; uncontrolled inputs keep it in the DOM, usually read through a ref",
+        "Controlled inputs keep their value in the DOM, usually read through a ref; uncontrolled inputs get it from React state via props",
+        "Controlled inputs get their first value from defaultValue; uncontrolled inputs get it from value and report changes via onChange",
+        "Controlled inputs are validated by React on each change; uncontrolled inputs are validated by the browser when a form is submitted"
+      ],
+      "answerIndex": 0,
+      "explanation": "value + onChange makes an input controlled. defaultValue only sets the starting value of an uncontrolled one.",
+      "details": "A controlled input is like a puppet: it shows exactly what React tells it to. An uncontrolled input looks after itself, and you ask for its value when you need it.\n\nControlled: <input value={name} onChange={e => setName(e.target.value)} />. Uncontrolled: <input defaultValue=\"Asha\" ref={inputRef} />, then read inputRef.current.value, or read the form with FormData.\n\nAn input shouldn't switch from one to the other during its life. That happens by accident when value starts as undefined, and React warns about it. Neither kind validates anything on its own."
+    },
+    {
+      "id": "q333",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "easy",
+      "question": "What do keys do in React lists?",
+      "options": [
+        "They tell React in which order to render the elements, so it can sort the items when the underlying list changes",
+        "They tell React which item each element represents, so it can match items between renders when the list changes",
+        "They give each component an identifier in its props, so it can look up its own item when the list data changes",
+        "They mark the elements as memoized, so React can skip rendering an item when its key is the same as last time"
+      ],
+      "answerIndex": 1,
+      "explanation": "Keys are hints for React's matching only. They aren't passed to your component as a prop, and they don't skip renders.",
+      "details": "Keys are like name tags at a party. If people swap seats, you can still tell who is who by the tag, not by the chair.\n\nWith <li key={todo.id}>, React knows that the item with id 7 moved, instead of thinking every item after it changed. That keeps the state and DOM of each item with the right data.\n\nA key must be unique among siblings, not across the whole app. Your component can't read props.key; pass the id again as a separate prop if you need it. Having the same key doesn't stop an item from re-rendering."
+    },
+    {
+      "id": "q334",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "easy",
+      "question": "What are React Fragments, and what are they used for?",
+      "options": [
+        "They group several elements without adding a DOM node; both <Fragment> and the <> form can also take a key",
+        "They group several elements without adding a DOM node; the explicit <Fragment> form can also take a key",
+        "They group several elements into a DocumentFragment node; the explicit <Fragment> form can also take a style",
+        "They group several elements into a hidden wrapper node; the short <> form also stops events from bubbling"
+      ],
+      "answerIndex": 1,
+      "explanation": "Fragments leave no trace in the DOM. Use <Fragment key={id}> in lists, because <>...</> can't take a key.",
+      "details": "A Fragment is like an invisible bag. It holds a few things together so you can hand them over as one, but nobody sees the bag.\n\nA component returns one root. Wrapping everything in a <div> works, but adds an extra node that can break flex or grid layouts and table markup. A Fragment avoids that.\n\nThe short form <>...</> takes no attributes. When mapping over data, import Fragment and write <Fragment key={item.id}>. Since React 19.3, the explicit form can also take a ref to work with the DOM nodes inside it."
+    },
+    {
+      "id": "q335",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "What is a PureComponent?",
+      "options": [
+        "A class component that skips a re-render when a shallow comparison shows that its props and state are unchanged",
+        "A class component that skips a re-render when a deep comparison shows that its props and state are unchanged",
+        "A function component that has no side effects and always returns the same output when given the same props",
+        "A class component that skips a re-render when its props are unchanged, and always re-renders on new state"
+      ],
+      "answerIndex": 0,
+      "explanation": "It's Component with a built-in shallow shouldComponentUpdate. For function components, use memo.",
+      "details": "Imagine a guard who only checks whether you're carrying the same bags as last time, but doesn't open them. That's a shallow comparison.\n\nPureComponent compares each prop and state value with the previous one using Object.is. If they all match, it skips rendering. If you mutate an array and pass the same reference, the guard sees the same bag and the screen doesn't update. That's a common bug.\n\nDon't confuse it with a \"pure\" component in the docs' sense: any component whose output depends only on its inputs. That is a rule for all components, while PureComponent is an optimization for classes. The docs recommend function components with memo for new code."
+    },
+    {
+      "id": "q336",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "What does React.memo() do?",
+      "options": [
+        "It lets a component skip re-rendering when its parent re-renders with deeply equal props; own state and context still trigger renders",
+        "It lets a component skip re-rendering when its parent re-renders with shallowly equal props; own state and context still trigger renders",
+        "It lets a component skip re-rendering when its parent re-renders with shallowly equal props, or when a context it reads has changed",
+        "It lets a component cache one output for each set of props it has received, and return the stored one when those props appear again"
+      ],
+      "answerIndex": 1,
+      "explanation": "memo compares each prop with Object.is. It's an optimization, not a guarantee, and doesn't block state or context updates.",
+      "details": "memo is like a cook who checks whether the new order is the same as the last one. If it is, they serve the same dish again instead of cooking it from scratch.\n\nIt only remembers the last render, not every combination of props. Each prop is compared by reference, so passing a new object or function on every render ({...} or () => ...) defeats it.\n\nIf the component's own state changes, or a context it uses changes, it re-renders anyway. React Compiler can apply the same optimization automatically, so you need memo by hand less often."
+    },
+    {
+      "id": "q337",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "What does the useCallback() Hook do?",
+      "options": [
+        "It returns the cached result of calling a function until a dependency changes, which helps when a calculation is expensive to repeat",
+        "It stops JavaScript from creating the inline function again on each render, which helps when a component re-renders many times",
+        "It returns the same function reference between renders until a dependency changes, which helps when a memoized child receives it",
+        "It returns a function that always sees the latest props and state without dependencies, which helps when a child calls it later"
+      ],
+      "answerIndex": 2,
+      "explanation": "The inline function is still created on every render; React just hands back the cached one. On its own it doesn't reduce renders.",
+      "details": "Suppose you give a friend your phone number. If you hand over a new card every day, they think the number changed. useCallback hands over the same card until something really changes.\n\nThis matters when the function is passed to a component wrapped in memo, or used as a dependency of another Hook. Without memo on the child, useCallback usually gains nothing.\n\nThe function captures values from the render that created it. If you leave out a dependency, it sees stale values. Caching the result of a call is useMemo's job."
+    },
+    {
+      "id": "q338",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "What does useMemo() do, and how does it differ from useCallback()?",
+      "options": [
+        "useMemo calls your function and caches its result; useCallback caches the function itself without calling it",
+        "useMemo caches the function itself without calling it; useCallback calls your function and caches its result",
+        "useMemo caches a result for the whole app; useCallback caches a function for a single component instance",
+        "useMemo caches a result until the component unmounts; useCallback caches a function until the next render"
+      ],
+      "answerIndex": 0,
+      "explanation": "useCallback(fn, deps) is equivalent to useMemo(() => fn, deps). Both recompute when a dependency changes.",
+      "details": "useMemo keeps the baked cake. useCallback keeps the recipe.\n\nconst sorted = useMemo(() => sortItems(items), [items]) runs the sort only when items changes. const onSave = useCallback(() => save(id), [id]) keeps the same function until id changes.\n\nBoth are performance optimizations only, and your code should work without them. React may discard the cache for specific reasons, for example when you edit the file during development. The cache belongs to one component instance and isn't shared across the app."
+    },
+    {
+      "id": "q339",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "What are custom Hooks, and why create them?",
+      "options": [
+        "Functions starting with \"use\" that call other Hooks; they share stateful logic, but each call has its own separate state",
+        "Functions starting with \"use\" that call other Hooks; they share stateful logic, and all callers see the same single state",
+        "Functions starting with \"use\" that return JSX; they share markup and styles between components that have separate state",
+        "Functions registered with React under a \"use\" name; they run outside components and share data through a global cache"
+      ],
+      "answerIndex": 0,
+      "explanation": "Custom Hooks share logic, not state. To share the state itself, lift it up or use context or a store.",
+      "details": "A custom Hook is like a recipe for a counter. Two people who follow it each get their own counter, not one they share.\n\nFor example, useOnlineStatus() can hold the useState and useEffect needed to track the network. Any component can call it in one line, and stays easy to read.\n\nThere's no registration: it's a normal function that calls Hooks. The \"use\" prefix matters because it lets the linter check the Rules of Hooks. A Hook can return anything, but it usually returns values and functions rather than markup."
+    },
+    {
+      "id": "q340",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "What is a Higher-Order Component (HOC)?",
+      "options": [
+        "A component that takes a function as a prop and calls it to decide what to render for its children",
+        "A component that sits above others in the tree and passes shared state down to them through context",
+        "A function that takes an element and returns a copy of it with extra props merged into the original",
+        "A function that takes a component and returns a new component which adds behavior around the original"
+      ],
+      "answerIndex": 3,
+      "explanation": "Example: const UserWithLoading = withLoading(User). The function-as-prop pattern is render props, and copying an element is cloneElement.",
+      "details": "An HOC is like gift wrapping. You hand over a present (a component) and get back the same present with something added around it.\n\nwithAuth(Dashboard) might return a component that checks the user first, then renders <Dashboard {...props} /> or a login page.\n\nHOCs were a main way to reuse logic before Hooks. Today custom Hooks cover most of these cases with less nesting, but you'll still see HOCs in libraries and older code. Create the wrapped component outside rendering; otherwise React sees a new type each time and resets its state."
+    },
+    {
+      "id": "q341",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "easy",
+      "question": "What is the Context API, and what problem does it solve?",
+      "options": [
+        "It lets a component read a value from any other component in the app, without a provider or a common ancestor in the tree",
+        "It lets a component keep a value between renders, without causing any re-render of the components that read that value",
+        "It lets a component load a value from the server, without passing loading and error props through every level between",
+        "It lets a component read a value from a provider above it in the tree, without passing props through every level between"
+      ],
+      "answerIndex": 3,
+      "explanation": "Context avoids prop drilling. In React 19 you can render <ThemeContext value={...}> directly instead of <ThemeContext.Provider>.",
+      "details": "Prop drilling is like passing a note down a long row of people who don't care what it says. Context is like a loudspeaker: whoever needs the message listens for it.\n\nCreate it with createContext(defaultValue), provide it with <ThemeContext value={theme}>, and read it with useContext(ThemeContext). The reader gets the value from the closest provider above it, or the default if there is none.\n\n<ThemeContext.Provider> is the older form from before React 19 and still works. When the value changes, all components that read it re-render. Before using context, consider whether passing props or passing JSX as children is enough."
+    },
+    {
+      "id": "q342",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "How do the Context API and Redux compare?",
+      "options": [
+        "Context is a store with reducers, middleware and DevTools; Redux passes a value down the tree without managing it",
+        "Context re-renders only readers of the changed field; Redux re-renders every connected component on each action",
+        "Context passes a value down the tree without managing it; Redux is a store with reducers, middleware and DevTools",
+        "Context keeps state in a single global object; Redux keeps separate state for each provider in the component tree"
+      ],
+      "answerIndex": 2,
+      "explanation": "Context is a transport mechanism; state still lives in useState/useReducer. Redux manages state and supports selective subscriptions.",
+      "details": "Context is a pipe: it carries water but doesn't store or clean it. Redux is a water plant with storage, rules and gauges.\n\nWith context, state usually lives in useState or useReducer in a parent. Any change to the context value re-renders all components that read it, even if they only use one field.\n\nReact-Redux's useSelector re-renders a component only when the selected value changes. Redux also offers middleware for async work and time-travel debugging. Context suits values that change rarely, such as theme, language or the current user; Redux suits larger shared state that changes often."
+    },
+    {
+      "id": "q343",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "easy",
+      "question": "What is Redux, and why is it used in React applications?",
+      "options": [
+        "A library that keeps shared state in one store, changed directly by components and then synced by observers",
+        "A library that keeps server data in a cache, refreshed by refetching queries when they are marked as stale",
+        "A Hook built into React that keeps component state in a reducer, changed by dispatching actions to that component",
+        "A library that keeps shared state in one store, changed only by dispatching actions that pure reducers handle"
+      ],
+      "answerIndex": 3,
+      "explanation": "One store, read-only state, and changes through pure reducers make updates predictable and easy to trace.",
+      "details": "Redux is like a bank. You can't walk into the vault and change your balance. You fill in a slip (an action), and the clerk (a reducer) applies it by fixed rules, leaving a record.\n\nThat record is why Redux is good for debugging: with Redux DevTools you can see every action and the state before and after.\n\nRedux isn't part of React; it's a separate library, now normally used through Redux Toolkit. Many apps don't need it. Mutable state with observers describes MobX, and caching server data is what TanStack Query does."
+    },
+    {
+      "id": "q344",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "Which statement about actions and reducers in Redux is correct?",
+      "options": [
+        "An action is a function that changes the state; a reducer is an object that lists which parts of the state it may change",
+        "An action is an object describing what happened; a reducer fetches the data it needs and then writes it to the current state",
+        "An action is an object describing what happened; a reducer is a pure function that returns the next state from the current one",
+        "An action is an object holding the full next state; a reducer is a pure function that checks it before it replaces the old one"
+      ],
+      "answerIndex": 2,
+      "explanation": "Reducers must not mutate state or have side effects, and should return the current state for unknown actions.",
+      "details": "An action is a note saying \"one ticket sold\". The reducer is the person who reads the note and writes a new total on a fresh page.\n\nAction: { type: \"cart/itemAdded\", payload: item }. Reducer: (state, action) => newState. The same inputs must always give the same output, so API calls and random values belong elsewhere, such as in thunks.\n\nReturn the existing state for actions the reducer doesn't handle, otherwise the state becomes undefined. In Redux Toolkit you can write code that looks like mutation, because Immer turns it into an immutable update."
+    },
+    {
+      "id": "q345",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "What is the useReducer() Hook used for?",
+      "options": [
+        "Moving a component's state updates into a reducer; dispatch sends it an action, and the state is shared across the whole app",
+        "Moving a component's calculations into a reducer; it folds an array into one value, and caches the result between renders",
+        "Moving a component's state updates into a reducer; dispatch sends it an action, and the state stays local to the component",
+        "Moving a component's Effects into a reducer; dispatch runs an async function, and the state updates when its Promise resolves"
+      ],
+      "answerIndex": 2,
+      "explanation": "useReducer suits state with many related updates. It's local, like useState, and needs context to be shared.",
+      "details": "With useState, every button knows how to change the data. With useReducer, buttons just say what happened (\"added\", \"deleted\"), and one function in one place decides what that means.\n\nconst [tasks, dispatch] = useReducer(tasksReducer, initialTasks). Calling dispatch({ type: \"deleted\", id }) runs the reducer and re-renders with the new state.\n\nThe reducer must be pure, so no fetching inside it. In Strict Mode, React calls it twice in development to catch impurities. It isn't a global store: to share the state, pass it down or put state and dispatch in context."
+    },
+    {
+      "id": "q346",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "easy",
+      "question": "What is React Router used for?",
+      "options": [
+        "Mapping URLs to components and changing the view on navigation without a full page reload, using the browser's History API",
+        "Mapping URLs to components and requesting a new HTML page from the server on navigation, using standard browser page loads",
+        "Mapping URLs to API endpoints and choosing which server handles each request, using rules defined in the React components",
+        "Mapping components to JavaScript bundles and downloading each one on navigation, using routes generated by the bundler"
+      ],
+      "answerIndex": 0,
+      "explanation": "React Router is a separate library; React has no built-in router.",
+      "details": "Imagine a book where you change pages instantly without closing it and fetching another one. Client-side routing swaps the visible component and updates the address bar, while the app keeps running.\n\nExample: <Route path=\"/profile\" element={<Profile />} />. Links use <Link to=\"/profile\">. A plain <a href> would reload the whole page and lose in-memory state.\n\nBecause the URL changes, the back button, bookmarks and shared links work. React core doesn't include routing; frameworks such as Next.js bring their own."
+    },
+    {
+      "id": "q347",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "How do nested routes work in React Router?",
+      "options": [
+        "A child route's element replaces its parent route's element, unless the parent route renders <Outlet /> as a fallback",
+        "A child route's element renders inside its parent route's element, at the place where the parent renders {children}",
+        "A child route's element renders inside its parent route's element, at the place where the parent renders <Outlet />",
+        "A child route's element renders next to its parent route's element, in the order in which the routes were declared"
+      ],
+      "answerIndex": 2,
+      "explanation": "Parent routes act as shared layouts. Without an <Outlet />, the child route matches but nothing from it appears.",
+      "details": "Think of a picture frame. The frame (the dashboard layout) stays on the wall, and you only swap the picture inside. <Outlet /> marks where the picture goes.\n\n<Route path=\"/dashboard\" element={<Dashboard />}><Route path=\"users\" element={<Users />} /></Route>. At /dashboard/users, Dashboard renders its menu and header, and Users appears where Dashboard renders <Outlet />.\n\nA child path without a leading slash is relative to its parent. Forgetting the Outlet is the most common mistake: the URL matches, but the child is not shown. An index route defines what to show at the parent's own URL."
+    },
+    {
+      "id": "q348",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "How do static and dynamic routes differ, using React Router as an example?",
+      "options": [
+        "A static route matches a fixed path such as /about; a dynamic one has a parameter such as /users/:id, read with useParams()",
+        "A static route matches a fixed path such as /about; a dynamic one has a query such as /users?id=1, read with useParams()",
+        "A static route is rendered at build time such as /about; a dynamic one is rendered per request such as /users/:id on a server",
+        "A static route has a parameter such as /users/:id, read with useParams(); a dynamic one matches a fixed path such as /about"
+      ],
+      "answerIndex": 0,
+      "explanation": "\":id\" is a placeholder, so one route serves /users/1, /users/2 and so on. Query strings are read with useSearchParams().",
+      "details": "A static route is a door with a fixed number. A dynamic route is a pattern such as \"any room on floor 3\", and you check which room was asked for.\n\n<Route path=\"/users/:id\" element={<User />} /> matches /users/123, and const { id } = useParams() gives \"123\", always as a string.\n\nThe words are also used in another way: \"static routing\" for routes declared before the app starts, as in many back-end frameworks, and \"dynamic routing\" for routes decided while the app renders. If an interviewer asks, say which meaning you're using."
+    },
+    {
+      "id": "q349",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "What is lazy loading of components in React?",
+      "options": [
+        "Delaying the download of a component's code until it is first rendered, using lazy() with a dynamic import()",
+        "Delaying the render of a component until it scrolls into view, using lazy() with an IntersectionObserver",
+        "Delaying the download of a component's data until it has mounted, using lazy() with a fetch inside an Effect",
+        "Delaying the hydration of a component until the browser is idle, using lazy() with a requestIdleCallback"
+      ],
+      "answerIndex": 0,
+      "explanation": "const Editor = lazy(() => import('./Editor')). Declare it at module level and render it inside <Suspense>.",
+      "details": "It's like streaming a series. You don't download every episode up front; the next one loads when you press play.\n\nReact doesn't call the import until the component is first rendered. While the code loads, the nearest <Suspense> shows its fallback. After that the module is cached.\n\nTwo common mistakes: calling lazy() inside another component, which resets its state on every re-render, and importing a module that has no default export. lazy() has nothing to do with scrolling, although you can combine it with visibility checks."
+    },
+    {
+      "id": "q350",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "easy",
+      "question": "What is code splitting, and why is it useful?",
+      "options": [
+        "Removing exports that are never imported from the bundle, so the first page downloads and runs less code",
+        "Dividing long tasks into small steps on the main thread, so the first page responds sooner to user input",
+        "Dividing the app's JavaScript into chunks loaded on demand, so the first page downloads and runs less code",
+        "Moving library code into a separate worker thread, so the first page can render while the rest is running"
+      ],
+      "answerIndex": 2,
+      "explanation": "Users download only what the current view needs. Removing unused exports is tree shaking, a different technique.",
+      "details": "Packing for a weekend trip, you don't bring your whole wardrobe. Code splitting sends the browser just what the current page needs, and the rest when it's needed.\n\nSplitting by route is the usual starting point, because users expect a small wait when they change pages. Bundlers such as Vite and webpack create a separate chunk at each dynamic import().\n\nThe total amount of code stays about the same; what improves is when it loads. Too many tiny chunks can hurt, because components that load one after another cause request waterfalls."
+    },
+    {
+      "id": "q351",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "What is Suspense in React?",
+      "options": [
+        "A component that shows a fallback while something in its children isn't ready yet, such as a fetch started inside useEffect()",
+        "A component that shows a fallback while something in its children isn't ready yet, such as lazy() code or a Promise read with use()",
+        "A component that shows a fallback when something in its children throws an error, such as a failed fetch or a rendering bug",
+        "A component that shows a fallback for a minimum time before its children, such as a skeleton that avoids flashes of content"
+      ],
+      "answerIndex": 1,
+      "explanation": "Suspense reacts to lazy code, use(), and Suspense-enabled frameworks. It doesn't detect fetches in Effects or event handlers.",
+      "details": "Suspense is like a \"Please wait\" sign that a shop puts up by itself while something is being fetched from the back room, and takes down when it arrives.\n\n<Suspense fallback={<Spinner />}><Profile /></Suspense>. If anything inside suspends, the closest Suspense above it shows the fallback, then swaps in the content.\n\nA very common misunderstanding is that Suspense notices any loading data. If you fetch in useEffect and set state, Suspense knows nothing about it. Errors aren't its job either: those are handled by an Error Boundary."
+    },
+    {
+      "id": "q352",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "What is an Error Boundary, and what does it catch?",
+      "options": [
+        "A class component that shows a fallback when a component below it throws anywhere, including event handlers and timers",
+        "A class component that shows a fallback when a component below it throws while rendering; it misses errors in event handlers",
+        "A function component that uses a try/catch around its children and shows a fallback when one of them throws in rendering",
+        "A class component that shows a fallback when it throws an error in its own render method; it misses errors in its children"
+      ],
+      "answerIndex": 1,
+      "explanation": "Use static getDerivedStateFromError for the fallback and componentDidCatch for logging. Libraries such as react-error-boundary wrap this for you.",
+      "details": "It's like a circuit breaker in a house. If one room has a fault, that room loses power, but the rest of the house stays on.\n\nWithout one, an error during rendering removes the whole app from the screen. With one, only the part inside the boundary is replaced by a fallback.\n\nIt doesn't catch errors in event handlers, in most asynchronous code such as setTimeout, or in itself. One exception is errors thrown inside startTransition from useTransition, which are caught. try/catch around JSX doesn't work, because React calls the child components later. There is still no Hook for writing one."
+    },
+    {
+      "id": "q353",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "easy",
+      "question": "How do React's event handlers differ from plain HTML/DOM event handlers?",
+      "options": [
+        "React uses camelCase props that receive a function call, such as onClick={save()}; HTML uses lowercase attributes holding a function",
+        "React uses lowercase props that receive a function, such as onclick={save}; HTML uses camelCase attributes holding code as a string",
+        "React uses camelCase props that receive a function, such as onClick={save}; HTML uses lowercase attributes holding code as a string",
+        "React uses camelCase props that receive code as a string, such as onClick=\"save()\"; HTML uses lowercase attributes holding a function"
+      ],
+      "answerIndex": 2,
+      "explanation": "Pass the function, don't call it. In React you must call e.preventDefault(); returning false does nothing.",
+      "details": "You give React a phone number to call when something happens. You don't make the call yourself while handing it over.\n\nonClick={save} passes the function. onClick={save()} runs it during rendering, which is a common bug and can even cause an endless loop if it sets state. To pass arguments, wrap it: onClick={() => save(id)}.\n\nIn HTML you'd write onclick=\"save()\". Returning false from an HTML handler can stop the default action, but in React you call e.preventDefault()."
+    },
+    {
+      "id": "q354",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "What are portals in React?",
+      "options": [
+        "A way to render children into another DOM node, where events bubble through and context comes from that node's DOM ancestors",
+        "A way to render children into a separate React root, where events and context are cut off from the parent that created it",
+        "A way to render children into a shadow DOM tree, while styles and events still come from the page that contains the parent",
+        "A way to render children into another DOM node, while events still bubble through and context still comes from their React parent"
+      ],
+      "answerIndex": 3,
+      "explanation": "createPortal(children, domNode) changes only the physical DOM position. In every other way it stays a child of its React parent.",
+      "details": "Picture a puppeteer standing in one room while the puppet performs in another. The puppet appears elsewhere, but the strings still lead back to the same puppeteer.\n\nPortals are used for modals, tooltips and menus that must not be clipped by a parent's overflow: hidden or stacking order. A common target is document.body.\n\nA surprise for many people: clicking inside a portal triggers onClick on its React parent, even though it isn't a DOM ancestor. Portals don't handle accessibility for you, so manage focus and roles in dialogs."
+    },
+    {
+      "id": "q355",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "hard",
+      "question": "What are forwarded refs for, and what changed in React 19?",
+      "options": [
+        "They let a parent reach a DOM node inside a child; in React 19 a function component can take ref as a prop, without forwardRef",
+        "They let a parent reach a DOM node inside a child; in React 19 every function component must be wrapped in forwardRef to do so",
+        "They let a child reach a DOM node inside its parent; in React 19 a function component can take ref from context, without forwardRef",
+        "They let a parent reach the state inside a child; in React 19 a function component exposes it by default, without forwardRef"
+      ],
+      "answerIndex": 0,
+      "explanation": "Now function MyInput({ ref, ...props }) works directly. forwardRef still works, but React plans to deprecate it.",
+      "details": "A parent may want to focus an input that lives inside a child component. The ref is like a remote control that the parent holds and the child connects to the right device.\n\nBefore React 19: const MyInput = forwardRef((props, ref) => <input ref={ref} {...props} />). Since React 19: function MyInput({ ref, ...props }) { return <input ref={ref} {...props} />; }.\n\nMany articles still teach only forwardRef. Know both forms, since older codebases use it. To expose only a few methods instead of the whole DOM node, use useImperativeHandle."
+    },
+    {
+      "id": "q356",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "When using useRef with an uncontrolled input, which statement is correct?",
+      "options": [
+        "Typing updates inputRef.current and re-renders React; you read inputRef.current.value directly in the returned JSX",
+        "Typing updates the DOM without re-rendering React; you set the starting text by passing value instead of defaultValue",
+        "Typing updates the DOM without re-rendering React; you read inputRef.current.value when needed, such as on submit",
+        "Typing updates React state through the ref; you read inputRef.current when needed, which holds the text as a string"
+      ],
+      "answerIndex": 2,
+      "explanation": "The ref holds the DOM node, not the text. Use defaultValue for the starting text; value would make the input controlled.",
+      "details": "You let the input remember its own text, like a guest writing in a visitors' book. You only open the book when you need to read it.\n\nconst inputRef = useRef(null); <input ref={inputRef} defaultValue=\"Hi\" />. In the submit handler, read inputRef.current.value.\n\nThis suits simple forms and file inputs, which are always uncontrolled. If you need to validate or change the UI on every keystroke, a controlled input is better. Don't read ref.current while rendering: React doesn't know when it changes, so the screen could be out of date."
+    },
+    {
+      "id": "q357",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "easy",
+      "question": "What is Server-Side Rendering (SSR)?",
+      "options": [
+        "The server runs the components and sends JSON for the request; the browser turns it into HTML, then loads the CSS to make it visible",
+        "The server sends an empty HTML page for the request; the browser runs the components, then sends the HTML back to be cached for others",
+        "The server runs the components and sends HTML for the request; the browser shows it, then loads the JavaScript to make it interactive",
+        "The server sends HTML created once at build time; the browser shows it, then asks the server to run event handlers on each interaction"
+      ],
+      "answerIndex": 2,
+      "explanation": "Content is visible before the JavaScript loads, but it isn't interactive until hydration finishes.",
+      "details": "With client-side rendering you receive flat-pack furniture and build it yourself. With SSR it arrives assembled, and only the electricity still has to be connected.\n\nThe user sees content sooner, and search engines and link previews get real HTML. React provides server APIs such as renderToPipeableStream, but most teams use a framework such as Next.js.\n\nThe cost is more server work and a period in which the page is visible but buttons don't respond. HTML created at build time is static generation (SSG), not SSR."
+    },
+    {
+      "id": "q358",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "How do client-side rendering (CSR) and server-side rendering (SSR) compare?",
+      "options": [
+        "CSR shows content before JavaScript loads and runs; SSR shows it later but needs no server work or hydration at all",
+        "CSR shows content only after JavaScript loads and runs; SSR shows it earlier and sends no JavaScript to the browser",
+        "CSR downloads new HTML for each page change; SSR downloads it once and renders later page changes in the browser",
+        "CSR shows content only after JavaScript loads and runs; SSR shows it earlier but needs server work and hydration"
+      ],
+      "answerIndex": 3,
+      "explanation": "SSR improves the first view and SEO. Later navigation in both cases is usually handled in the browser.",
+      "details": "CSR is a restaurant that hands you ingredients and a recipe. SSR brings the first dish ready to eat, while the kitchen equipment is still being delivered to your table.\n\nWith CSR, the server sends a nearly empty page plus JavaScript, so the first view is slower, but hosting is simple. With SSR, the HTML has content right away, which helps slow devices and search engines.\n\nSSR doesn't mean zero JavaScript: the same components are sent to the browser for hydration. Avoiding that JavaScript is what React Server Components are for. React itself doesn't force either model."
+    },
+    {
+      "id": "q359",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "What is hydration in React?",
+      "options": [
+        "Replacing HTML that was rendered on the server with new client-rendered DOM, so event handlers work; the two may differ freely",
+        "Attaching React to HTML that was already rendered on the server, so event handlers work; the first client render must match it",
+        "Filling server-rendered HTML with data fetched in the browser, so the content is up to date; the first client render waits for it",
+        "Storing the client's state in the HTML sent by the server, so a page reload keeps it; the first client render reads it back"
+      ],
+      "answerIndex": 1,
+      "explanation": "Use hydrateRoot(domNode, <App />). Treat mismatches as bugs: typical causes are Date.now(), random values and window checks.",
+      "details": "The server sends a mannequin that looks right but can't move. Hydration brings it to life without swapping it for another one.\n\nReact renders the components in the browser, matches them to the existing DOM, and attaches event handlers. It expects the same output as on the server.\n\nIf they differ, React warns in development. At best the mismatch causes a slowdown; at worst handlers get attached to the wrong elements. For a value that can't match, such as a timestamp, suppressHydrationWarning silences the warning for one element."
+    },
+    {
+      "id": "q360",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "easy",
+      "question": "What is Static Site Generation (SSG)?",
+      "options": [
+        "Pages are rendered to HTML on each request and then discarded; it suits content that differs between visitors, such as a cart",
+        "Pages are rendered to HTML at build time and served as files; it suits content that is the same for all visitors, such as docs",
+        "Pages are rendered in the browser and stored in its cache; it suits content that is viewed repeatedly, such as a dashboard",
+        "Pages are rendered to HTML on the first request only; it suits content that must always be current, such as stock prices"
+      ],
+      "answerIndex": 1,
+      "explanation": "The HTML exists before anyone visits, so it's fast and easy to cache on a CDN. New content needs a rebuild or revalidation.",
+      "details": "SSG is like printing a brochure once and handing out copies. SSR is like writing a letter to each visitor.\n\nBecause the files already exist, they can be served from a CDN close to the user with almost no server work. Blogs, docs and marketing pages are good candidates.\n\nThe drawback is freshness: when content changes, you rebuild or use a framework feature such as incremental regeneration. Static pages can still be interactive, because React can hydrate them."
+    },
+    {
+      "id": "q361",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "What are PropTypes, and what is their status in React 19?",
+      "options": [
+        "Runtime checks of a component's props in development; React 19 ignores them, and the docs recommend TypeScript instead",
+        "Compile-time checks of a component's props in the build; React 19 made them stricter, so a wrong type now fails the build",
+        "Runtime checks of a component's props in development; React 19 moved them back into the react package as React.PropTypes",
+        "Runtime checks of a component's props in production; React 19 throws an error for a wrong type instead of a warning"
+      ],
+      "answerIndex": 0,
+      "explanation": "React 19 removed the propTypes checks, so declaring them silently does nothing.",
+      "details": "PropTypes were like a guard at the door who warned you when a parcel had the wrong label. In React 19 the guard has gone home: the labels are still there, but nobody checks them.\n\nThe old usage: Child.propTypes = { name: PropTypes.string }. In development, React logged a warning when the type didn't match. It never blocked rendering or ran at compile time.\n\nMany tutorials still recommend PropTypes. For an interview, explain what they did, and add that React 19 ignores them and that TypeScript checks props before the code runs."
+    },
+    {
+      "id": "q362",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "easy",
+      "question": "What is TypeScript, and why is it commonly used with React?",
+      "options": [
+        "JavaScript with static types checked while the code runs; it catches wrong props early, and also validates API responses",
+        "JavaScript with a new runtime for typed code; it makes components render faster, but needs a plugin to work with JSX",
+        "JavaScript with optional types stored in comments; it documents the props for editors, but doesn't report wrong values",
+        "JavaScript with static types checked before the code runs; it catches wrong props early, but doesn't check data at runtime"
+      ],
+      "answerIndex": 3,
+      "explanation": "Types are erased at compile time. Data from an API still needs runtime validation, for example with Zod.",
+      "details": "TypeScript is like a spell checker. It underlines mistakes while you write, but once the page is printed, it's gone.\n\ntype Props = { name: string; age?: number }. If you write <User nme=\"Asha\" />, the editor flags the typo right away. You also get autocompletion and safer refactoring.\n\nBecause types disappear in the build, they don't make the app faster, and they can't check what a server really sends. Writing const user: User = await res.json() is a promise you make, not a check."
+    },
+    {
+      "id": "q363",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "How do you give props default values in current React?",
+      "options": [
+        "With default parameters, such as function Card({ size = 10 }); React 19 no longer supports defaultProps on class components",
+        "With Card.defaultProps = { size: 10 }; React 19 no longer applies default parameters to props that are passed as undefined",
+        "With default parameters, such as function Card({ size = 10 }); React 19 no longer supports defaultProps on function components",
+        "With default parameters, such as function Card({ size = 10 }); these are also used when the parent passes null for the prop"
+      ],
+      "answerIndex": 2,
+      "explanation": "Defaults apply when a prop is missing or undefined, not when it's null or 0. Classes can still use static defaultProps.",
+      "details": "It's like ordering coffee: if you say nothing about the size, you get a medium.\n\nfunction Avatar({ person, size = 100 }) uses 100 when size is missing or undefined. If the parent passes size={null}, you get null, not 100. The same rule applies to defaultProps.\n\nOlder guides show Child.defaultProps = { age: 18 } for function components. React 19 removed that. Class components keep defaultProps, because there's no equivalent JavaScript syntax for them."
+    },
+    {
+      "id": "q364",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "hard",
+      "question": "What is true about React's synthetic events compared with native DOM events?",
+      "options": [
+        "They wrap the native event, available as e.nativeEvent, behind one interface; event pooling was removed in React 17",
+        "They wrap the native event, available as e.nativeEvent, behind one interface; e.persist() is needed to read them later",
+        "They replace the native event, which React cancels, with its own copy; event pooling was introduced in React 17",
+        "They wrap the native event, available as e.target, behind one interface; handlers are attached to each DOM element"
+      ],
+      "answerIndex": 0,
+      "explanation": "React attaches handlers at the root and passes you a wrapper with preventDefault and stopPropagation. persist() does nothing in React DOM now.",
+      "details": "A synthetic event is like a translator who makes sure every browser \"speaks\" the same way, while the original speaker stands right next to them.\n\nIt follows the DOM standard and fixes some browser differences. If you need the original, use e.nativeEvent.\n\nMany articles still list \"event pooling: yes\". Pooling reused event objects, so reading e.target in a setTimeout gave null unless you called e.persist(). React 17 removed that. Also since version 17, React attaches its listeners to the root container rather than to document."
+    },
+    {
+      "id": "q365",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "hard",
+      "question": "How does React's diffing algorithm treat elements between two renders?",
+      "options": [
+        "A different type at the same position keeps the subtree's state and swaps the node; the same type rebuilds the node with new props",
+        "A different type at the same position rebuilds that node but keeps its children; the same type keeps the node and its old props",
+        "A moved element is found by its type anywhere in the tree and keeps its state; a new element gets state from the one it replaces",
+        "A different type at the same position rebuilds that subtree and loses its state; the same type keeps the node and updates its props"
+      ],
+      "answerIndex": 3,
+      "explanation": "Two heuristics keep diffing fast: compare position by position, and use keys to match children in lists.",
+      "details": "If you replace a chair with a table, the old chair is thrown out along with everything on it. If you only repaint the chair, it stays where it is.\n\nSo switching from <div><Counter /></div> to <section><Counter /></section> destroys the Counter and its state, while changing a className on the same <div> only updates that attribute.\n\nComparing two trees perfectly would be very slow, so React uses these shortcuts. Among siblings, keys override position. You can use that on purpose: changing a component's key resets its state."
+    },
+    {
+      "id": "q366",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "What does rendering mean in React, and what triggers a re-render?",
+      "options": [
+        "React writing your component's output to the DOM; it's triggered by a state change, a changed context, or a changed ref",
+        "React calling your component to get its output; it's triggered by a state change, a changed context, or a re-rendering parent",
+        "React calling your component to get its output; it's triggered by a changed prop only, unless the component uses memo",
+        "React painting your component on the screen; it's triggered by a state change, a changed prop, or a changed local variable"
+      ],
+      "answerIndex": 1,
+      "explanation": "Rendering isn't the same as updating the DOM. By default a child re-renders with its parent, even when its props are the same.",
+      "details": "Rendering is the cook reading the recipe. Putting the food on the table is a separate step, called the commit.\n\nReact works in three steps: trigger, render (call the components), commit (change the DOM where needed). A re-render that gives the same result changes nothing in the DOM.\n\n\"Props changed\" is often listed as a trigger, but props only change because a parent re-rendered. The child re-renders in that case whether its props differ or not, unless it's wrapped in memo. Changing a ref or a normal variable never triggers a render."
+    },
+    {
+      "id": "q367",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "easy",
+      "question": "What does lifting state up mean?",
+      "options": [
+        "Moving state to the root component of the app, which passes it down to all components through a context provider",
+        "Copying state into the closest common parent with an Effect, so that both children keep their own version in sync",
+        "Moving state out of the parent into the child that changes it, which passes it up through its return value",
+        "Moving state to the closest common parent, which passes it down to the children along with handlers for changing it"
+      ],
+      "answerIndex": 3,
+      "explanation": "There should be a single source of truth. Copying state with Effects creates two versions that can drift apart.",
+      "details": "Two children both want to control one TV. Give the remote to a parent, who holds it and does what either child asks.\n\nRemove the state from both children, put it in their nearest shared parent, and pass down the value and a change handler: <Panel isActive={activeIndex === 0} onShow={() => setActiveIndex(0)} />.\n\nLift only as high as needed. Moving everything to the root makes more components re-render and the code harder to follow. Keeping copies in both children leads to bugs where they disagree."
+    },
+    {
+      "id": "q368",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "How do local, global and server state differ?",
+      "options": [
+        "Local belongs to one component, global is shared by many, and server state is the props passed in during server rendering",
+        "Local is kept in localStorage, global is kept in the window object, and server state is kept in cookies or a session",
+        "Local is lost on each re-render, global is lost on a page reload, and server state is lost when the user logs out",
+        "Local belongs to one component, global is shared by many, and server state is a cached copy of data owned by a backend"
+      ],
+      "answerIndex": 3,
+      "explanation": "Server state can become stale, so it needs refetching and caching. Tools like TanStack Query or SWR handle that.",
+      "details": "Local state is a note in your pocket. Global state is the family notice board. Server state is a photo of someone else's notice board: it was right when you took it, but it may have changed since.\n\nLocal: is this menu open? (useState). Global: theme or logged-in user (context, Redux, Zustand). Server: orders, products, messages (TanStack Query, SWR, or your framework).\n\nTreating server data as ordinary global state is a common mistake: you end up writing your own caching, deduplication and refresh logic."
+    },
+    {
+      "id": "q369",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "A React page is slow. Which approach to performance optimization is best?",
+      "options": [
+        "Profile first, then apply what fits: memoization, code splitting, virtualized long lists, or keeping state local",
+        "Memoize first: wrap all components in memo and all values in useMemo, then profile what is still slow",
+        "Move state up first: keep it all in one root component, so that React has to compare only a single tree",
+        "Replace state with refs first: read ref.current in the JSX, so that changes to the values skip rendering"
+      ],
+      "answerIndex": 0,
+      "explanation": "Measure with the React DevTools Profiler, preferably on a production build. Memoization has a cost and React Compiler can automate it.",
+      "details": "A doctor examines you before prescribing. Do the same with a slow page: find the cause first.\n\nCommon fixes: keep state close to where it's used, split code by route, show only the visible rows of long lists (react-window), debounce expensive requests, cache server data, and memoize costly components or calculations.\n\nThe advice \"never use inline functions\" is outdated as a general rule. They only matter when passed to memoized components. In new projects, React Compiler adds memoization at build time."
+    },
+    {
+      "id": "q370",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "What is a common cause of unnecessary re-renders, even when a child is wrapped in memo?",
+      "options": [
+        "Passing a string, number or boolean created during the parent's render, since it's compared by reference",
+        "Passing a state setter returned by useState in the parent, since React creates a new one on each render",
+        "Passing an object, array or function created during the parent's render, since its reference is new each time",
+        "Passing an object that is defined outside of the component, since memo compares objects key by key each time"
+      ],
+      "answerIndex": 2,
+      "explanation": "memo uses Object.is on each prop, and {} !== {}. Fix it with useMemo/useCallback, simpler props, or React Compiler.",
+      "details": "Two identical-looking boxes are still two different boxes. memo only checks \"is it the very same box?\", not what's inside.\n\n<List style={{ margin: 8 }} onPick={() => pick(id)} /> creates a new object and a new function on each render, so memo sees changed props every time. Move constants outside the component, pass primitives, or cache with useMemo and useCallback.\n\nSetters from useState keep the same identity, so they're safe to pass. Other causes are context values that change often and state kept higher in the tree than necessary."
+    },
+    {
+      "id": "q371",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "hard",
+      "question": "count is 0 and a click handler calls setCount(count + 1) twice. How does React batch these updates?",
+      "options": [
+        "It renders once after the handler ends, and count becomes 2, because the queued updates are applied one by one",
+        "It renders once after the handler ends, and count becomes 1, because both calls used the same snapshot of count",
+        "It renders twice while the handler runs, and count becomes 2, because each call updates count for the next line",
+        "It renders twice after the handler ends, and count becomes 1, because the second call cancels the first render"
+      ],
+      "answerIndex": 1,
+      "explanation": "To add 2, use the updater form twice: setCount(c => c + 1). Since React 18, batching also applies in timeouts and Promises.",
+      "details": "A waiter doesn't run to the kitchen after each dish you name. They take the whole order and go once. That's batching.\n\nIn this render count is 0, so both calls say \"set it to 1\". The last instruction wins, and the result is 1. With setCount(c => c + 1) you queue a step instead of a value: 0 → 1 → 2.\n\nBefore React 18, updates in setTimeout, Promises or native handlers weren't batched. Now they are, with createRoot. React doesn't batch across separate clicks. flushSync forces an immediate update when you really need one."
+    },
+    {
+      "id": "q372",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "hard",
+      "question": "What is concurrent rendering in React?",
+      "options": [
+        "Rendering that React spreads over several threads for large updates, while the commit to the DOM stays on the main thread",
+        "Rendering that React can pause halfway through the commit, so that parts of the new screen appear before the others are done",
+        "Rendering that React can pause, abandon or restart for more urgent updates, while the commit to the DOM stays uninterrupted",
+        "Rendering that React runs for several roots at once by default, so that each state update is handled in its own background task"
+      ],
+      "answerIndex": 2,
+      "explanation": "It's opt-in through features such as useTransition, useDeferredValue and Suspense. JavaScript still runs on one main thread.",
+      "details": "You're writing a long letter when the phone rings. You put the letter aside, take the call, and then go on writing. If the news changes everything, you start a new letter.\n\nReact does this with renders marked as non-urgent. While a big list is being prepared, typing still gets handled first.\n\nNo threads are involved: it's about splitting and prioritizing work on one thread. The user never sees a half-finished screen, because the DOM changes in one step at the end. This is also why components must be pure: a render may be started and thrown away."
+    },
+    {
+      "id": "q373",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "hard",
+      "question": "What is React Fiber?",
+      "options": [
+        "React's public API since version 16, which lets components split their rendering into parts with useFiber and priorities",
+        "React's compiler since version 16, which turns components into units of memoized code that can be skipped at runtime",
+        "React's internal reconciler since version 16, which splits rendering into units of work that can be prioritized and paused",
+        "React's server renderer since version 16, which splits the HTML into parts that can be streamed and hydrated by priority"
+      ],
+      "answerIndex": 2,
+      "explanation": "A fiber is a node that holds a component's state, props and links to its parent, child and sibling. You never use it directly.",
+      "details": "The old engine was like reading a whole book aloud without stopping. Fiber puts bookmarks after every paragraph, so React can stop, do something urgent, and continue.\n\nBefore React 16, rendering used recursive function calls that couldn't be interrupted. Fiber stores the work as linked objects, so React can process them one at a time and remember where it was.\n\nFiber made concurrent features, Suspense and Error Boundaries possible. It's an implementation detail with no API for you to call. The build-time memoization tool is a different thing: React Compiler."
+    },
+    {
+      "id": "q374",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "What does StrictMode do?",
+      "options": [
+        "In development and production it renders each component twice and compares the results to catch impure components early",
+        "In development it type-checks props and blocks rendering when a component breaks the Rules of Hooks; production is unaffected",
+        "In development it catches rendering errors and shows a fallback for the broken component; in production it only logs the errors",
+        "In development it re-renders, re-runs Effects and re-runs ref callbacks an extra time to expose bugs; production is unaffected"
+      ],
+      "answerIndex": 3,
+      "explanation": "The extra setup+cleanup cycle reveals missing Effect cleanup. It also warns about deprecated APIs.",
+      "details": "StrictMode is like a fire drill. It makes things happen twice while you're practising, so you find the blocked exits before there's a real fire.\n\nThis is why you may see console logs or requests twice in development. Don't turn it off to hide that: an Effect that breaks when run twice is usually missing a cleanup, and would also break when a user leaves a page and comes back.\n\nStrictMode renders nothing visible, and you can wrap the entire app or only part of it."
+    },
+    {
+      "id": "q375",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "What is tree shaking, and what does it depend on?",
+      "options": [
+        "The bundler drops exports that are never imported; it relies on static ES module imports and modules without side effects",
+        "The bundler drops components that are never rendered; it relies on usage data collected while the app runs in development",
+        "The bundler moves rarely used exports to separate files; it relies on dynamic import() calls placed at the route level",
+        "The browser drops modules that aren't used on the current page; it relies on HTTP caching and script tags of type module"
+      ],
+      "answerIndex": 0,
+      "explanation": "import { debounce } from 'lodash-es' can be shaken; CommonJS packages often can't. Moving code to separate files is code splitting.",
+      "details": "Shake a tree and the dead leaves fall off. The bundler does that with code that nobody imports.\n\nThis works because import and export statements are fixed and can be analyzed without running the code. require() can be called anywhere with any name, so bundlers have a harder time with it.\n\nIf a module does something when it is loaded, such as changing a global, the bundler has to keep it. Packages can use \"sideEffects\": false in package.json to say it's safe. For React apps, the result is smaller bundles when using large icon or component libraries."
+    },
+    {
+      "id": "q376",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "How does the dependency array of useEffect work?",
+      "options": [
+        "After a commit, React compares each dependency with its previous value using Object.is, and re-runs the Effect if any differ",
+        "After a commit, React compares each dependency with its previous value by deep equality, and re-runs the Effect if any differ",
+        "Before a render, React compares each dependency with its previous value using Object.is, and skips the render if none differ",
+        "After a commit, React watches each dependency for changes, and re-runs the Effect as soon as one of them is assigned a new value"
+      ],
+      "answerIndex": 0,
+      "explanation": "List every reactive value the Effect uses. Objects and functions created during rendering are new each time, so they re-run it.",
+      "details": "The dependency array is a checklist. After each update React asks, \"Is anything on this list different from last time?\" If so, it cleans up the old Effect and runs it again.\n\nYou don't choose dependencies freely: they follow from the code. All props, state and values derived from them that the Effect reads belong there, and the linter checks that.\n\nObject.is compares objects by reference. If options = { roomId } is created while rendering, it's a new object every time and the Effect runs after every render. Create the object inside the Effect instead. The array has no influence on whether the component renders."
+    },
+    {
+      "id": "q377",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "What happens if an Effect uses a prop or state value that is missing from its dependency array?",
+      "options": [
+        "The Effect isn't re-run when that value changes, so it keeps working with the value from the render that created it",
+        "The Effect is re-run after every render, because React cannot tell which of the values it uses have changed",
+        "The Effect reads the latest value each time it's needed, but its cleanup function gets the value from the first render",
+        "The Effect isn't run at all, because React compares the array with the code and logs an error for the missing value"
+      ],
+      "answerIndex": 0,
+      "explanation": "That's a stale closure. Omitting the array entirely is different: the Effect then runs after every commit.",
+      "details": "It's like navigating with last year's map. The map was right when it was printed, but nobody told you that the roads have changed.\n\nExample: an Effect connects to roomId but the array is []. When the user switches rooms, the connection stays with the first room.\n\nThree cases: no array means after every commit; [] means once after mounting (plus an extra run in Strict Mode during development); [a, b] means whenever a or b changes. React itself doesn't detect missing dependencies; the ESLint plugin does. Fix the code instead of silencing the linter."
+    },
+    {
+      "id": "q378",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "How do you cancel a subscription or listener that was set up in useEffect?",
+      "options": [
+        "Return a function from the Effect that undoes the setup, such as calling removeEventListener with a new inline handler",
+        "Return false from the Effect when the component unmounts, so that React removes the listeners that were added inside it",
+        "Return the subscription object from the Effect, so that React calls its unsubscribe method when the component unmounts",
+        "Return a function from the Effect that undoes the setup, such as calling removeEventListener with the same handler reference"
+      ],
+      "answerIndex": 3,
+      "explanation": "removeEventListener only works with the same function reference, so keep the handler in a variable inside the Effect.",
+      "details": "If you borrow a book, you return that exact book, not another copy with the same title. The browser removes only the exact handler you added.\n\nuseEffect(() => { const onResize = () => setWidth(innerWidth); window.addEventListener(\"resize\", onResize); return () => window.removeEventListener(\"resize\", onResize); }, []).\n\nFor requests, use an AbortController and call controller.abort() in the cleanup. React only accepts a function as the return value. For that reason an Effect can't be an async function, since that would return a Promise."
+    },
+    {
+      "id": "q379",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "Which of these is true about controlled forms in React?",
+      "options": [
+        "If you pass value without an onChange that updates it, the user can type, but React state isn't told about the new text",
+        "If you pass defaultValue along with an onChange that updates state, the input is controlled and always shows that state",
+        "If you update the state after a delay in onChange, the input shows the typed text at once and the state catches up later",
+        "If you pass value without an onChange that updates it, the user can't type, because React keeps resetting the input to value"
+      ],
+      "answerIndex": 3,
+      "explanation": "A controlled input needs a synchronous update in onChange. For checkboxes, use checked instead of value.",
+      "details": "With a controlled input, React holds the pen. If you don't tell React to write the new letter, it isn't written.\n\n<input value={name} onChange={e => setName(e.target.value)} />. Every keystroke goes through state, so you can validate, format or limit it right away.\n\nThe update has to be synchronous. If you set the state in a setTimeout, the input first jumps back to the old text and the cursor may move. An input with defaultValue is uncontrolled, whatever its onChange does."
+    },
+    {
+      "id": "q380",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "What is a sound approach to form validation in React?",
+      "options": [
+        "Validate in the client for quick feedback, using HTML attributes, state or a form library, and validate again on the server",
+        "Validate in the client only, using a schema library such as Yup or Zod, because the server receives data that is already checked",
+        "Validate on the server only, because checks in React state can't show an error message before the form has been submitted",
+        "Validate in a useEffect that watches each field and stores errors in state, because handlers can't read the latest values"
+      ],
+      "answerIndex": 0,
+      "explanation": "Client-side checks can be bypassed, so they are for user experience, not security. Errors can often be computed while rendering.",
+      "details": "A sign at the pool says \"no running\", but there's still a lifeguard. Client validation is the sign, and the server is the lifeguard.\n\nOptions in the client: attributes such as required and type=\"email\", your own checks in state, or libraries such as React Hook Form with a Zod schema.\n\nAnyone can send a request without using your form, so the server must check everything again. You rarely need an Effect here: const error = name.trim() === \"\" ? \"Required\" : null can be calculated during rendering. Link the error message to the field with aria-describedby."
+    },
+    {
+      "id": "q381",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "easy",
+      "question": "What is React Developer Tools, and what is it useful for?",
+      "options": [
+        "A browser extension for inspecting the HTML tree, viewing and editing CSS rules, and recording network requests",
+        "A command-line tool for checking component code, finding Rules of Hooks violations, and fixing them automatically",
+        "A package in the app for catching rendering errors, viewing their component stack, and sending them to a service",
+        "A browser extension for inspecting the component tree, viewing and editing props and state, and profiling renders"
+      ],
+      "answerIndex": 3,
+      "explanation": "It adds Components and Profiler panels to the browser's tools. Checking the Rules of Hooks is the ESLint plugin's job.",
+      "details": "The normal browser tools show the finished house: the HTML. React DevTools shows the blueprint: which component built each part, and with what data.\n\nIn the Components panel you can select a component, see its props, state and Hooks, and change values to try things out. In the Profiler you record an interaction and see which components rendered and how long they took.\n\nIt's available for Chrome, Firefox and Edge, and there's a standalone version for Safari and React Native. An option highlights components on the page as they render."
+    },
+    {
+      "id": "q382",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "A list shows the wrong data after an API call. What is an effective way to debug it?",
+      "options": [
+        "Check the response in the Network tab, then the state and props in React DevTools, to see where the data first goes wrong",
+        "Wrap the list in an Error Boundary, then read the error it logs to see which component received the wrong data",
+        "Record the interaction in the Profiler, then compare the render times to see which component changed the data",
+        "Turn off StrictMode and add a random key to the list, then see if the data is correct after a full re-render"
+      ],
+      "answerIndex": 0,
+      "explanation": "Narrow it down step by step: server → state → props → output. Error Boundaries only see thrown errors, not wrong values.",
+      "details": "If the tap water is brown, you check the water main, then the pipes in the building, then the tap. Follow data the same way.\n\nIf the response in the Network tab is wrong, the problem is in the request or the back end. If it's right but the state is wrong, check how you store it. If the state is right but the screen is wrong, check props, keys and conditions.\n\nBreakpoints and console.log help inside each step. Use the Profiler for slow pages and Error Boundaries for crashes. A random key hides problems and destroys the state of every row."
+    },
+    {
+      "id": "q383",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "What is the render props pattern?",
+      "options": [
+        "Passing a JSX element as a prop, which the component clones to add its own data before it renders it",
+        "Passing a component to a function, which returns a new component that renders it with additional props",
+        "Passing a function as a prop, which the component calls after each render to report its data to the parent",
+        "Passing a function as a prop, which the component calls with its data to get the JSX that it should render"
+      ],
+      "answerIndex": 3,
+      "explanation": "Example: <Mouse render={pos => <p>{pos.x}</p>} />. The function can also be passed as children. Hooks now cover most cases.",
+      "details": "Mouse says, \"I know where the cursor is, you tell me what to draw.\" You hand over a drawing function, and it fills in the position.\n\nThe component holds the logic, and the caller decides on the look. The prop doesn't have to be called render; passing the function as children is common too.\n\nBefore Hooks, render props and HOCs were the main ways to share logic. Now useMousePosition() does the same with less nesting. The pattern is still useful when a component controls when or how often something is rendered, such as rows in a virtualized list."
+    },
+    {
+      "id": "q384",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "What is the difference between React.memo(), useMemo() and useCallback()?",
+      "options": [
+        "memo caches a calculated value, useMemo wraps a component to skip re-renders, and useCallback caches a function",
+        "memo wraps a component to skip re-renders, useMemo caches a function, and useCallback caches a calculated value",
+        "memo wraps a component to keep its state, useMemo caches a fetched value, and useCallback caches an event object",
+        "memo wraps a component to skip re-renders, useMemo caches a calculated value, and useCallback caches a function"
+      ],
+      "answerIndex": 3,
+      "explanation": "They often work together: useMemo and useCallback keep props stable so that a memo component can skip rendering.",
+      "details": "Three helpers: memo asks \"do I need to redo this whole page?\", useMemo keeps the answer to a hard sum, and useCallback keeps the same phone number to hand out.\n\nmemo is not a Hook. You use it outside components: const Row = memo(function Row(props) { ... }). useMemo and useCallback are called inside components with a dependency array.\n\nA chain is only as strong as its weakest link: one new object among the props makes memo useless. React Compiler does all three automatically, but you can still use them where you need precise control."
+    },
+    {
+      "id": "q385",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "hard",
+      "question": "You fetch data in useEffect whenever userId changes. How do you prevent a race condition?",
+      "options": [
+        "Make the Effect callback async and await the fetch, so that a new request starts only after the previous one ends",
+        "Remove userId from the dependencies, so that the Effect keeps only one request open during the component's lifetime",
+        "Put the setter call in a functional update, so that React applies the responses in the order the requests were sent",
+        "Ignore or abort the outdated request in the cleanup function, so that a late response can't overwrite the newer one"
+      ],
+      "answerIndex": 3,
+      "explanation": "Use let ignore = false and set it to true in the cleanup, or use an AbortController. Query libraries handle this for you.",
+      "details": "You order pizza, then change your mind and order sushi. If the pizza arrives last, you shouldn't end up eating it. Tell the driver that the first order no longer counts.\n\nResponses can arrive in a different order from the requests. With a cleanup that sets ignore = true, the old request's then() skips setState.\n\nAn Effect callback can't be async, because it must return nothing or a cleanup function; define an async function inside it and call it. The React docs suggest using a framework's data loading, or a client cache such as TanStack Query or SWR, instead of writing this by hand."
+    },
+    {
+      "id": "q386",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "How do you typically integrate a REST API for reading and changing data in a client-side React app?",
+      "options": [
+        "Read data in the component body and store the result in a variable; send changes from an Effect that watches the form",
+        "Read data in an event handler that runs on mount and store it in a ref; send changes from the cleanup of an Effect",
+        "Read data in an Effect or query library and store the result in state; send changes from event handlers such as onSubmit",
+        "Read data in a reducer and return the result as new state; send changes by dispatching an async action to that reducer"
+      ],
+      "answerIndex": 2,
+      "explanation": "Reads follow what's displayed; writes follow what the user did. Check res.ok, because fetch doesn't reject on 404 or 500.",
+      "details": "The shop window shows what's in stock because the shop is open: that's reading. A sale happens because a customer pays: that's writing.\n\nFor reading, call the API in useEffect or with a library such as TanStack Query, and render according to loading, error and data. For writing, call fetch(url, { method: \"POST\" }) in the submit handler.\n\nFetching directly in the component body starts a new request on every render, and setting state from it leads to an endless loop. Sending a POST from an Effect can send it twice or at the wrong time. Reducers must be pure, so no fetching there."
+    },
+    {
+      "id": "q387",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "What is a robust way to handle loading and error states for a request in React?",
+      "options": [
+        "Track one status such as 'loading', 'error' or 'success' and render by it, so that contradictory states can't occur",
+        "Track separate isLoading, isError and isSuccess booleans and render by them, so that several can be true together",
+        "Track only the data and render a spinner while it is null, so that failed requests need no extra state of their own",
+        "Track nothing and wrap the component in an Error Boundary, so that rejected fetches in Effects show its fallback"
+      ],
+      "answerIndex": 0,
+      "explanation": "A single status avoids \"impossible states\" such as loading and error at once. Query libraries expose this for you.",
+      "details": "A traffic light shows one colour at a time. Three separate lamps that can all be on at once would confuse everyone.\n\nif (status === \"loading\") return <Spinner />; if (status === \"error\") return <ErrorMessage />; return <List items={data} />.\n\nIf you only check for null data, a failed request shows a spinner forever. Error Boundaries don't catch a rejected fetch in an Effect by themselves. If you use Suspense with use(), the pattern changes: Suspense handles loading, and the Error Boundary handles rejected Promises."
+    },
+    {
+      "id": "q388",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "What is an optimistic UI update?",
+      "options": [
+        "Showing the previous result while the server is working, and replacing it with the new state once a response arrives",
+        "Showing the expected result before the server confirms it, and going back to the real state if the request fails",
+        "Showing the expected result once the server confirms it, and retrying the request in the background if it fails",
+        "Showing a skeleton before the server responds, and replacing it with cached data if the request takes too long"
+      ],
+      "answerIndex": 1,
+      "explanation": "React 19 has useOptimistic for this: when the Action ends, the UI shows the real value again. Keeping old data is stale-while-revalidate.",
+      "details": "When you press \"like\", the heart turns red right away. The app assumes it will work, and quietly undoes it if it doesn't.\n\nBy hand: save the old value, update the state, send the request, and restore the old value on failure. With useOptimistic, you set a temporary value inside an Action, and React goes back to the real value when it's finished.\n\nUse it for actions that nearly always succeed and are easy to undo, such as likes or reordering. For payments, wait for confirmation. If an update fails, tell the user instead of silently reverting."
+    },
+    {
+      "id": "q389",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "What is React Query (TanStack Query), and why is it used?",
+      "options": [
+        "A library that fetches, caches and refreshes server data by URL; it replaces fetch and Axios with its own HTTP client",
+        "A library that fetches, caches and refreshes server data by query key; it doesn't send requests itself, but calls your function",
+        "A library that stores all client state in one cache by query key; it replaces reducers and actions for UI state such as forms",
+        "A library that turns components' data needs into one GraphQL query; it requires a schema and a compiler on the server"
+      ],
+      "answerIndex": 1,
+      "explanation": "You get caching, deduplication, retries, loading/error status and background refetching without writing it in Effects.",
+      "details": "It's a smart assistant for data. It remembers what you asked for, doesn't ask twice for the same thing, and checks now and then whether the answer has changed.\n\nuseQuery({ queryKey: [\"user\", id], queryFn: () => fetchUser(id) }). Two components with the same key share a single request and cache entry. After a change, call invalidateQueries to refresh.\n\nYou supply the queryFn, so any client works, and any source that returns a Promise. It's meant for server state. Whether a menu is open still belongs in useState."
+    },
+    {
+      "id": "q390",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "How do Axios and fetch compare for API calls?",
+      "options": [
+        "fetch is built in and rejects on a 404 or 500, so you use catch; Axios resolves on those and lets you check the status",
+        "fetch is built in and resolves even on a 404 or 500, so you check res.ok; Axios rejects on those and parses JSON for you",
+        "fetch is built in and parses JSON for you, but rejects on a 404; Axios needs response.json() and has no interceptors",
+        "fetch needs a package and resolves even on a 404 or 500; Axios is built in, rejects on those and supports interceptors"
+      ],
+      "answerIndex": 1,
+      "explanation": "fetch rejects only on network failures or aborts. Axios adds interceptors, a timeout option and automatic JSON handling.",
+      "details": "fetch is a courier who reports \"delivered!\" even when the envelope contains a letter saying \"no\". Axios opens it and tells you that the answer was no.\n\nWith fetch: const res = await fetch(url); if (!res.ok) throw new Error(res.status); const data = await res.json(). With Axios: const { data } = await axios.get(url).\n\nForgetting res.ok is one of the most common fetch bugs. fetch can time out too, with AbortSignal.timeout(5000). Axios adds to the bundle size, so for simple needs a small wrapper around fetch is often enough."
+    },
+    {
+      "id": "q391",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "What is webpack, and how does it relate to React?",
+      "options": [
+        "A bundler that builds a dependency graph and outputs optimized files; React needs it, since JSX is part of webpack's core",
+        "A compiler that converts JSX and modern syntax into older JavaScript; React needs it, since browsers can't read JSX",
+        "A bundler that builds a dependency graph and outputs optimized files; React doesn't need it, and many new apps use Vite",
+        "A development server that reloads changed components; React includes it, and it's replaced by a CDN in production"
+      ],
+      "answerIndex": 2,
+      "explanation": "webpack handles JSX through a loader such as babel-loader. Create React App, which used webpack, was deprecated in 2025.",
+      "details": "webpack is a packing service. It follows the list of everything your app needs and puts it into a few well-organized boxes.\n\nIt starts at an entry file, follows all imports, and outputs bundles with minification, tree shaking and code splitting. Loaders process other file types, and plugins add further steps.\n\nMany articles say \"React uses webpack\", because Create React App did. The React team has deprecated Create React App for new apps and recommends a framework, or a build tool such as Vite, Parcel or Rsbuild."
+    },
+    {
+      "id": "q392",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "What does Babel do in a React project?",
+      "options": [
+        "It compiles JSX and newer syntax into JavaScript that browsers can run; React itself loads Babel in the browser to do this",
+        "It combines all modules and their dependencies into a few files; other tools such as SWC or webpack can do this too",
+        "It checks JSX and TypeScript types and reports wrong props; other tools such as ESLint or Prettier can do this too",
+        "It compiles JSX and newer syntax into JavaScript that browsers can run; other tools such as SWC or esbuild can do this too"
+      ],
+      "answerIndex": 3,
+      "explanation": "With the modern transform, <h1>Hi</h1> becomes a jsx(\"h1\", ...) call and doesn't need React in scope. Babel strips types, but doesn't check them.",
+      "details": "Babel is a translator. You write in a comfortable modern language, and it rewrites it in one that every browser understands.\n\nOlder articles show the output as React.createElement(\"h1\", null, \"Hello\"). Since 2020 there's a newer transform that imports jsx from react/jsx-runtime, and React 19 requires it.\n\nReact doesn't strictly depend on Babel. Vite and Next.js use faster compilers. React Compiler currently comes as a Babel plugin, though, so Babel is still common. New syntax is only half of the story: missing features need polyfills."
+    },
+    {
+      "id": "q393",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "hard",
+      "question": "How does Fast Refresh compare with older hot reloading in React?",
+      "options": [
+        "It keeps state of all components when you edit them, including classes, and also after a change to the order of their Hooks",
+        "It keeps state of function components when you edit them, but resets it if their Hooks change or the file has other exports",
+        "It keeps state of function components when you edit them, by saving it in sessionStorage and reloading the whole page",
+        "It resets state of function components when you edit them, but keeps it for class components, which older tools could not"
+      ],
+      "answerIndex": 1,
+      "explanation": "It's React's official replacement for react-hot-loader. \"Always keeps state\" is a common overstatement: class state is reset.",
+      "details": "You repaint a wall while the furniture stays in place. That works for small changes. If you knock down a wall, the room has to be cleared first.\n\nFast Refresh updates only the changed code and re-renders the components. State from useState and useRef stays as long as the Hooks' order and arguments are the same. Effects always run again.\n\nIf a file exports something other than components and it's imported elsewhere, a full reload may be needed. After a syntax or runtime error, it recovers as soon as you fix the code. It's a development-only feature, supported by Vite and Next.js among others."
+    },
+    {
+      "id": "q394",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "easy",
+      "question": "What are bundles and chunks in a React app?",
+      "options": [
+        "Bundles are the pieces created by code splitting and loaded when needed; chunks are the original files the bundler reads",
+        "Bundles are the files a bundler outputs; chunks are the separate pieces created by code splitting and loaded when needed",
+        "Bundles are the packages installed from npm; chunks are the groups of components that belong to the same route folder",
+        "Bundles are the compressed files sent by the server; chunks are the parts of a single file that HTTP streams in order"
+      ],
+      "answerIndex": 1,
+      "explanation": "File names contain a content hash, so browsers can cache unchanged chunks for a long time after a new release.",
+      "details": "One bundle is a single huge suitcase. Chunks are several smaller bags, and you only carry the one you need right now.\n\nA typical build gives you a main chunk, a vendor chunk with libraries such as React, and one chunk per lazy-loaded route.\n\nLibraries change less often than your own code. If they're in a separate chunk, visitors don't download them again after each release. More chunks aren't always better, because each one is another request."
+    },
+    {
+      "id": "q395",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "How do environment variables work in a client-side React app built with Vite or Create React App?",
+      "options": [
+        "The build replaces them with their values, and only names with a set prefix, such as VITE_ or REACT_APP_, are exposed",
+        "The browser reads them from the .env file at startup, and only names with a set prefix, such as VITE_, are downloaded",
+        "The server passes them in with each request, and names with a set prefix, such as REACT_APP_, are hidden from the user",
+        "The build keeps them as references, and you can change their values on the server later without building the app again"
+      ],
+      "answerIndex": 0,
+      "explanation": "They're fixed at build time: changing one needs a new build. Vite uses import.meta.env.VITE_X; CRA used process.env.REACT_APP_X.",
+      "details": "It's like printing an address on a flyer. Once it's printed, changing your address book doesn't change the flyers.\n\nDuring the build, the bundler replaces import.meta.env.VITE_API_URL with the actual text. The browser has no access to your .env file or to the server's environment.\n\nThe prefix is a safety measure to keep you from publishing a variable such as DB_PASSWORD by accident. If the same build has to run in several environments, load a small config file when the app starts. Next.js uses the prefix NEXT_PUBLIC_."
+    },
+    {
+      "id": "q396",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "How do you protect a secret API key that a React app needs?",
+      "options": [
+        "Keep it in a .env file that is listed in .gitignore, since the value is then left out of the production bundle",
+        "Keep it in an environment variable without the prefix, since the build then encrypts it in the client bundle",
+        "Keep it in the bundle but minify and obfuscate the code, since users can't read the original source afterwards",
+        "Keep it on a server that calls the API for the browser, since everything in the client bundle can be read by users"
+      ],
+      "answerIndex": 3,
+      "explanation": "No secret is safe in front-end code. Use a backend or serverless proxy, and only put public values in client env variables.",
+      "details": "Writing a secret on the inside of a shop window doesn't hide it. Anyone who walks around can read it.\n\nEven if the key isn't visible in the code, it shows up in the Network tab when the browser sends a request with it. .gitignore only keeps it out of the repository, not out of the build.\n\nThe browser should call your server, and your server adds the key and calls the third party. Some keys are meant to be public, such as map keys; restrict those by domain and quota. If a secret has already been published, replace it."
+    },
+    {
+      "id": "q397",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "How do you achieve code splitting in React with lazy()?",
+      "options": [
+        "const Home = lazy(() => import('./Home')) at module level, rendered in <Suspense>, where Home is the default export",
+        "const Home = lazy(() => import('./Home')) inside the component, rendered in <Suspense>, where Home is a named export",
+        "const Home = lazy(import('./Home')) at module level, rendered in <Suspense>, where Home is the default export",
+        "const Home = lazy(() => require('./Home')) at module level, rendered without <Suspense>, where Home is any export"
+      ],
+      "answerIndex": 0,
+      "explanation": "lazy takes a function that returns a Promise of a module with a default export. Passing import() directly starts the download at once.",
+      "details": "lazy needs instructions for fetching the component, not the component itself. \"Here's how to get it when you need it\" is a function.\n\nThe bundler sees import('./Home') and creates a separate file. React calls the function on the first render, and Suspense shows the fallback until the file has arrived.\n\nIf you call lazy() inside a component, every render creates a new component type, and its state is lost. For a named export, map it: import('./Home').then(m => ({ default: m.Home })). Add an Error Boundary in case the chunk fails to load."
+    },
+    {
+      "id": "q398",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "hard",
+      "question": "How does Suspense work for data fetching?",
+      "options": [
+        "A child suspends by reading a cached Promise with use() or via a framework; starting a fetch in an Effect also suspends it",
+        "A child suspends by reading a cached Promise with use() or via a framework; creating the Promise during render makes it loop",
+        "A child suspends by returning a Promise from the component body; Suspense awaits it and passes the result in as a prop",
+        "A child suspends by setting an isLoading state to true; Suspense reads this state and shows the fallback until it is false"
+      ],
+      "answerIndex": 1,
+      "explanation": "use() needs the same Promise on every render, so create it in a cache, a framework loader or a Server Component.",
+      "details": "Give the kitchen one order ticket and wait for it. If you write a new ticket every time you ask whether the food is ready, the kitchen starts over each time.\n\nfunction Albums({ albumsPromise }) { const albums = use(albumsPromise); ... }. While the Promise is pending, the closest <Suspense> shows its fallback. If it's rejected, the closest Error Boundary takes over.\n\nA Promise created in a Client Component during rendering is new on each attempt, so the component suspends again and again. Libraries such as TanStack Query (useSuspenseQuery), Relay and Next.js do the caching for you."
+    },
+    {
+      "id": "q399",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "hard",
+      "question": "What is useTransition, and where can't it be used?",
+      "options": [
+        "It marks state updates as non-blocking and gives you isPending; it can't be used for updates that start an async request",
+        "It delays state updates by a fixed time and gives you isPending; it can't be used for updates shorter than one frame",
+        "It marks state updates as non-blocking and gives you isPending; it can't be used for the state that controls a text input",
+        "It animates state updates with CSS and gives you isPending; it can't be used for elements that are leaving the screen"
+      ],
+      "answerIndex": 2,
+      "explanation": "const [isPending, startTransition] = useTransition(). Since React 19 the function passed to startTransition can be async.",
+      "details": "It's telling React, \"This one isn't urgent. If something else comes up, deal with that first.\"\n\nGood for switching to a heavy tab, filtering a large list, or navigating. If the user clicks something else in the meantime, React drops the outdated render and starts the new one.\n\nTyping must be shown immediately, so the input's own state can't be a transition. Keep one state for the input and a second, deferred one for the results, or use useDeferredValue. After an await inside an Action, you currently have to wrap further state updates in startTransition again."
+    },
+    {
+      "id": "q400",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "hard",
+      "question": "What is useDeferredValue, and how does it improve UI performance?",
+      "options": [
+        "It lets part of the UI lag behind: React waits for a fixed delay after the last change, then renders the new value",
+        "It lets part of the UI lag behind: React skips the intermediate requests, then fetches data for the last value only",
+        "It lets part of the UI lag behind: React renders with the old value first, then in the background with the new one",
+        "It lets part of the UI lag behind: React renders the new value in a web worker, then copies the result to the page"
+      ],
+      "answerIndex": 2,
+      "explanation": "There's no fixed delay and it doesn't reduce network requests. Wrap the slow child in memo so that it can skip the first render.",
+      "details": "Your notes on the board keep up with the speaker, while the neat copy is written a little later by someone who can start over at any time.\n\nconst deferredQuery = useDeferredValue(query). The input shows query straight away, and <SlowList query={deferredQuery} /> follows when there's time. A new keystroke interrupts the background render.\n\nUnlike debouncing, the delay adapts to the device: on a fast machine you hardly notice it. Without memo, SlowList re-renders along with its parent anyway, so nothing is gained. To save network requests, you still need debouncing."
+    },
+    {
+      "id": "q401",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "easy",
+      "question": "How do refs differ from state in React?",
+      "options": [
+        "Both persist between renders; changing ref.current queues a re-render, while setting state is immediate and doesn't re-render",
+        "Both persist between renders; changing ref.current is immediate and doesn't re-render, while setting state queues a re-render",
+        "Both trigger a re-render when changed; ref.current is reset on each render, while state keeps its value between renders",
+        "Both are immediate when changed; ref.current is shared between instances, while state belongs to one component instance"
+      ],
+      "answerIndex": 1,
+      "explanation": "Use refs for values that don't affect the output, such as timer IDs and DOM nodes. Don't read or write ref.current while rendering.",
+      "details": "State is the scoreboard: change it and everyone sees it. A ref is a note in your pocket: you can change it any time, but nobody notices.\n\nconst intervalRef = useRef(null) can store a timer ID so that you can clear it later. <input ref={inputRef} /> gives you the DOM node.\n\nIf you show ref.current in JSX, the screen won't update when it changes. If a value has to be visible, use state. Reading refs during rendering makes a component impure; do it in event handlers or Effects."
+    },
+    {
+      "id": "q402",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "How do you focus an input, select text or play a video using refs?",
+      "options": [
+        "Attach a ref to the element and call its DOM method, such as ref.current.focus(), in the component body before return",
+        "Attach a ref to the element and set its state, such as ref.current = { focused: true }, in an event handler or an Effect",
+        "Attach a ref to the element and call its DOM method, such as ref.current.focus(), in an event handler or an Effect",
+        "Attach a ref to the element and pass its method as a prop, such as focus={ref.current}, in the JSX that is returned"
+      ],
+      "answerIndex": 2,
+      "explanation": "During the first render ref.current is still null; React sets it when it commits. Media methods are play() and pause().",
+      "details": "You can't press a button on a machine that hasn't been delivered yet. During rendering, the element isn't there. After the commit, it is.\n\nconst inputRef = useRef(null); <input ref={inputRef} /> <button onClick={() => inputRef.current.focus()}>Edit</button>. For text, use inputRef.current.select(); for video, videoRef.current.play().\n\nFocus, selection, scrolling and playback are things you do, not things you describe, so refs are the right tool. Avoid using refs to add or remove DOM nodes that React manages, because React and your code would get in each other's way."
+    },
+    {
+      "id": "q403",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "What is the difference between useRef and createRef?",
+      "options": [
+        "useRef returns the same object on every render; createRef returns a new one on each call, so it's mainly used in classes",
+        "useRef returns a new object on every render; createRef returns the same one on each call, so it's mainly used in functions",
+        "useRef returns the same object on every render; createRef does too, but it triggers a re-render when current is changed",
+        "useRef returns an object for DOM nodes only; createRef returns one for any value, so it's mainly used for timers and IDs"
+      ],
+      "answerIndex": 0,
+      "explanation": "In a class, createRef runs once in the constructor or a field. In a function component it would run, and reset, on each render.",
+      "details": "useRef gives you a locker that's yours for the whole school year. createRef gives you a new, empty locker every time you ask.\n\nIn a function component, everything runs again on each render, so createRef() would create an empty { current: null } each time and forget what you stored.\n\nA class instance is created once, so this.inputRef = createRef() in the constructor is fine. Both give you a plain object with a current property, and neither triggers a re-render."
+    },
+    {
+      "id": "q404",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "Why should React keys be unique and stable?",
+      "options": [
+        "So React can match each item to the same component between renders; a changed key makes React update it but keep its state",
+        "So React can match each item to the same component between renders; a changed key makes React recreate it and lose its state",
+        "So React can cache the output of each item between renders; a changed key makes React clear the cache for the whole list",
+        "So React can look up each item by its key in the whole app; a repeated key in another list makes React mix up the two"
+      ],
+      "answerIndex": 1,
+      "explanation": "Generating keys while rendering, with Math.random() for example, recreates every item each time. Uniqueness is only needed among siblings.",
+      "details": "If everyone at school got a new ID number every morning, the lockers would have to be emptied and handed out again each day.\n\nGood keys come from the data, such as a database ID. For items created locally, generate an ID when you create the item, for example with crypto.randomUUID(), not while rendering.\n\nYou can use this behaviour on purpose: <Profile key={userId} /> gives you a fresh form for each user, without any leftover text. The same key in two different lists is no problem."
+    },
+    {
+      "id": "q405",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "When is using the array index as a key a problem?",
+      "options": [
+        "When the list has more than a few hundred items, because React compares index keys more slowly than string IDs",
+        "When the item is an object instead of a string, because React compares the object with its index on every render",
+        "When two lists on one page both use the index, because React needs keys to be unique across the whole document",
+        "When items are inserted, removed or reordered, because state and DOM stay with the position instead of the item"
+      ],
+      "answerIndex": 3,
+      "explanation": "Example: insert a row at the top, and the text typed into the first input stays in the first row. It's fine for static lists.",
+      "details": "Label coats by hook number instead of by owner. If someone adds a coat at the front and everything moves along, everyone goes home in the wrong coat.\n\nReact sees \"key 0 is still here\" and keeps the DOM and state of position 0, even though it now shows another item. Checkboxes, inputs and animations end up in the wrong row.\n\nIf you leave out the key, React uses the index and shows a warning. An index is acceptable when the list never changes its order and has no state, such as the lines of a poem."
+    },
+    {
+      "id": "q406",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "easy",
+      "question": "What is the difference between mounting, updating and unmounting?",
+      "options": [
+        "Mounting adds a component to the screen for the first time, updating re-creates it, and unmounting hides it but keeps its state",
+        "Mounting downloads a component's code for the first time, updating renders it, and unmounting removes its code from memory",
+        "Mounting runs on every render of a component, updating runs when its props change, and unmounting runs before each re-render",
+        "Mounting adds a component to the screen for the first time, updating re-renders it, and unmounting removes it and its state"
+      ],
+      "answerIndex": 3,
+      "explanation": "Updates keep state. After unmounting, the state is gone; if the component appears again, it starts from the beginning.",
+      "details": "Moving into a house, rearranging the furniture, and moving out. When you move out, nothing of yours stays behind.\n\n{show && <Counter />} mounts Counter when show becomes true, and unmounts it when show becomes false. The count starts at 0 again next time.\n\nEffects follow the same stages: setup after mounting, cleanup and setup again when dependencies change, and a last cleanup when unmounting. If you want to hide a component but keep its state, use CSS, keep the state in a parent, or use <Activity>, added in React 19.2."
+    },
+    {
+      "id": "q407",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "hard",
+      "question": "When does the cleanup function of a useEffect run?",
+      "options": [
+        "Before the Effect re-runs because of changed dependencies, using the old props and state, and once more on unmount",
+        "Before the Effect re-runs because of changed dependencies, using the new props and state, and once more on unmount",
+        "Only once when the component unmounts, using the props and state from the last render, whatever the dependencies are",
+        "Right after the Effect's setup has finished, using the current props and state, and then once more before each render"
+      ],
+      "answerIndex": 0,
+      "explanation": "Cleanup closes over the values of its own render, so it disconnects from the old room, not the new one.",
+      "details": "Before you check into a new hotel, you check out of the old one, using the old room number.\n\nIf roomId changes from \"general\" to \"travel\", React first runs the cleanup from the earlier render, which disconnects \"general\", and then the new setup, which connects to \"travel\".\n\nMany people think that cleanup runs only when unmounting. That's true only for an Effect with []. In Strict Mode, React also runs one extra setup and cleanup in development to check that they match. If your Effect subscribes to something, the cleanup should do the exact opposite."
+    },
+    {
+      "id": "q408",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "What are micro-frontends, and how can React be used for them?",
+      "options": [
+        "A front end split into components that teams build separately and deploy together; for example, React parts from a UI library",
+        "A front end split into chunks that load on demand but are deployed together; for example, React parts loaded with lazy()",
+        "A front end split into small servers that each return JSON; for example, React parts that each call their own microservice",
+        "A front end split into apps that teams build and deploy separately; for example, React parts loaded with Module Federation"
+      ],
+      "answerIndex": 3,
+      "explanation": "The key point is independent deployment. The cost: duplicate dependencies, shared state and keeping the design consistent.",
+      "details": "A shopping centre has many shops. Each one can renovate or change its opening hours without asking the others, but visitors see one building.\n\nOne team may own search and another checkout. A shell app loads them at runtime, for example with Module Federation, single-spa, iframes or web components.\n\nIt mainly solves an organizational problem with many teams. For a small team, the overhead isn't worth it. Share React as a singleton, because two copies on a page can break Hooks when components from both are mixed."
+    },
+    {
+      "id": "q409",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "How does a monolithic front end compare with a micro-frontend architecture?",
+      "options": [
+        "A monolith is simpler to build, test and keep consistent; micro-frontends allow independent releases at the cost of complexity",
+        "A monolith allows independent releases at the cost of complexity; micro-frontends are simpler to build, test and keep consistent",
+        "A monolith can't use code splitting or be shared by several teams; micro-frontends load faster because each part is smaller",
+        "A monolith needs one large server to run on; micro-frontends run without a build step because the browser combines the parts"
+      ],
+      "answerIndex": 0,
+      "explanation": "Micro-frontends often load more code, not less, because of duplicate dependencies. A modular monolith is a good starting point.",
+      "details": "One big kitchen is easy to run until twenty cooks are in each other's way. Several small kitchens solve that, but now you need to coordinate the menu.\n\nIn a monolith there's one repository, one build and one release. Refactoring and testing across the whole app is easy, but a broken part can hold up everyone's release.\n\nMicro-frontends let teams choose their own pace and even their own technology. In exchange you need contracts between the parts, shared styles and more infrastructure. Many large teams work well with a monolith split into clear modules."
+    },
+    {
+      "id": "q410",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "How do you implement internationalization (i18n) in React with react-i18next?",
+      "options": [
+        "Keep translations by key per language, read them with t() from useTranslation(), and switch by reloading the page",
+        "Keep translations inside each component as state, read them with useState(), and switch with a prop from the parent",
+        "Keep translations in English only, read them with t() from useTranslation(), and let the browser translate the rest",
+        "Keep translations by key per language, read them with t() from useTranslation(), and switch with i18n.changeLanguage()"
+      ],
+      "answerIndex": 3,
+      "explanation": "Avoid joining translated fragments; use interpolation and plurals. Use the built-in Intl API for dates, numbers and currencies.",
+      "details": "Instead of writing \"Welcome\" on the wall, you hang up a numbered frame. For each language, you swap in the matching sign.\n\nconst { t, i18n } = useTranslation(); <p>{t(\"welcome\", { name })}</p>; <button onClick={() => i18n.changeLanguage(\"de\")}>. Components using the Hook re-render when the language changes.\n\nWord order differs between languages, so \"Hello \" + name + \", you have \" + n is a trap. Put the whole sentence in the translation file with placeholders. Also set the lang attribute on <html>, plan for longer texts, and support right-to-left languages."
+    },
+    {
+      "id": "q411",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "hard",
+      "question": "How do you handle authentication in a React app, and which way of storing the session is generally safest?",
+      "options": [
+        "A JWT in localStorage sent in the Authorization header, since only scripts from your own domain can read it from there",
+        "A JWT in a cookie set with document.cookie, since cookies are encrypted by the browser and hidden from other scripts",
+        "An HttpOnly, Secure, SameSite cookie set by the server, since JavaScript can't read it; add CSRF protection where needed",
+        "A JWT in React state copied to sessionStorage, since both are cleared by the browser when an XSS attack is detected"
+      ],
+      "answerIndex": 2,
+      "explanation": "Any script injected through XSS can read localStorage. Whatever you store, the server must check every request.",
+      "details": "Don't leave your house key under the doormat, where anyone who gets into the garden can take it. Let the bank keep it in a safe that only opens for the right person.\n\nThe common tutorial flow is: log in, put the token in localStorage, add it to each request. It works, but a single malicious script or compromised package can steal the token.\n\nAn HttpOnly cookie is sent automatically and can't be read by JavaScript. Because it's sent automatically, you have to think about CSRF: SameSite helps, along with CSRF tokens. Another option is a short-lived token kept in memory, with a refresh token in an HttpOnly cookie."
+    },
+    {
+      "id": "q412",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "What is a JWT, and how is it used in a React app?",
+      "options": [
+        "An encrypted token whose payload only the server can read; the client sends it with requests and the server decrypts it",
+        "A signed token whose payload anyone can decode; the client verifies the signature and tells the server who the user is",
+        "A signed token whose payload anyone can decode; the client sends it with requests and the server verifies the signature",
+        "A random token without any payload; the client sends it with requests and the server looks up the session in a database"
+      ],
+      "answerIndex": 2,
+      "explanation": "Header and payload are only Base64URL-encoded, so don't put secrets in them. The signature prevents tampering, not reading.",
+      "details": "A JWT is like a postcard with a wax seal. Everyone can read it, but nobody can change it without breaking the seal.\n\nIt has three parts: header.payload.signature. The payload holds claims such as sub (user), exp (expiry) and roles. It's usually sent as Authorization: Bearer <token>.\n\nThe React app may read the payload to show a name, but it must not base security on it. The server checks the signature and expiry on every request. A JWT is hard to revoke before it expires, so use short lifetimes and refresh tokens. A random token looked up on the server is a session ID."
+    },
+    {
+      "id": "q413",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "How should role-based access control be implemented with a React front end?",
+      "options": [
+        "Hide or redirect in React for a better experience, and enforce the role on the server for each request, as client checks can be bypassed",
+        "Hide or redirect in React with a protected route, and skip the server check, as users can't reach a component that isn't rendered",
+        "Hide elements with CSS based on the user's role, and load the admin code for everyone, as the code alone gives no access to any data",
+        "Hide elements based on a role in localStorage, and send that role with each request, as the server can then check what is allowed"
+      ],
+      "answerIndex": 0,
+      "explanation": "{user.role === 'admin' && <AdminPanel />} is only UX. Never trust a role sent by the client; derive it from the verified session.",
+      "details": "Taking the \"Staff only\" sign off the menu doesn't lock the kitchen door. React decides what's shown, and the server decides what's allowed.\n\nOn the client: <Route path=\"/admin\" element={user.role === \"admin\" ? <Admin /> : <Navigate to=\"/\" />} />, or a wrapper such as <RequireRole role=\"admin\">.\n\nUsers can change JavaScript in the browser, or call your API directly. The server must therefore check permissions on every request. Lazy-loading the admin code avoids sending it to people who don't need it, but that isn't security either."
+    },
+    {
+      "id": "q414",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "easy",
+      "question": "What is component composition in React?",
+      "options": [
+        "Building complex UI by nesting components and passing JSX as children or props, instead of extending component classes",
+        "Building complex UI by extending a base component class and overriding its render method, instead of nesting components",
+        "Building complex UI by merging several components' state into one object and passing it down, instead of using children",
+        "Building complex UI by copying a component and adjusting its markup for each use case, instead of adding more props"
+      ],
+      "answerIndex": 0,
+      "explanation": "<Card><Profile /></Card>: Card renders {children} without knowing what they are. It can also remove the need for context.",
+      "details": "A picture frame doesn't care which photo you put in it. Composition means building frames and letting others choose the photos.\n\nfunction Card({ children }) { return <div className=\"card\">{children}</div>; }. Use named props for several slots: <Layout sidebar={<Menu />} content={<Feed />} />.\n\nReact favours composition over inheritance; you practically never extend your own components. It also helps against prop drilling: if the parent creates <Avatar user={user} /> and passes it as children, the components in between don't need to know about user."
+    },
+    {
+      "id": "q415",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "easy",
+      "question": "What is the correct order of levels in atomic design, from smallest to largest?",
+      "options": [
+        "Atoms, molecules, templates, organisms, pages",
+        "Atoms, molecules, organisms, templates, pages",
+        "Atoms, organisms, molecules, templates, pages",
+        "Atoms, molecules, organisms, pages, templates"
+      ],
+      "answerIndex": 1,
+      "explanation": "For example: button → search field → header → page layout → the page with real content. It's a methodology by Brad Frost, not a React feature.",
+      "details": "Atoms make molecules, molecules make organisms. After that the chemistry stops: templates are the empty page layouts, and pages are templates filled with real content.\n\nAtoms: Button, Input, Label. Molecules: a search field made of an input and a button. Organisms: a header with a logo, navigation and search field.\n\nThe benefit is a shared language between design and development, and consistent, reusable parts. The drawback is debating whether something is a molecule or an organism. Many teams use only the general idea and group components by feature."
+    },
+    {
+      "id": "q416",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "How does React work with Material UI, Tailwind CSS and Bootstrap?",
+      "options": [
+        "Tailwind offers ready-made React components with a theme, while Material UI and Bootstrap provide classes for className",
+        "Material UI offers ready-made React components with a theme, while Tailwind and Bootstrap provide classes for the class prop",
+        "Material UI offers ready-made React components with a theme, while Tailwind and Bootstrap provide classes for className",
+        "Bootstrap offers ready-made React components with a theme, while Material UI and Tailwind provide classes set by a Hook"
+      ],
+      "answerIndex": 2,
+      "explanation": "Tailwind needs complete class names in the source: `bg-${color}-500` isn't found by its scanner. react-bootstrap wraps Bootstrap in components.",
+      "details": "Material UI sells finished furniture. Bootstrap provides furniture templates. Tailwind gives you the planks, screws and paint, neatly labelled.\n\nMaterial UI: <Button variant=\"contained\">Save</Button>. Tailwind: <button className=\"bg-blue-500 p-2 text-white\">Save</button>, with small utility classes. Bootstrap: <button className=\"btn btn-primary\">Save</button>, with classes for whole components.\n\nIn React, the attribute is className, not class. Bootstrap's own JavaScript changes the DOM directly and can clash with React, so for modals and dropdowns use react-bootstrap."
+    },
+    {
+      "id": "q417",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "What are headless UI components?",
+      "options": [
+        "Components or Hooks that provide styling, themes and layout, but leave behavior and accessibility to you",
+        "Components that run in a headless browser for tests, and provide their state without rendering to a screen",
+        "Components that render on the server only, and provide their HTML without sending JavaScript to the browser",
+        "Components or Hooks that provide behavior, state and accessibility, but leave the markup's styling to you"
+      ],
+      "answerIndex": 3,
+      "explanation": "Examples: Headless UI, Radix Primitives, React Aria, TanStack Table. They handle keyboard navigation, focus and ARIA for you.",
+      "details": "You buy a car's engine, brakes and steering, fully working, and design the body yourself.\n\nA good dropdown is hard to build: arrow keys, Escape, focus, screen readers. A headless library does all that, and you add your own classes. This suits teams with their own design system.\n\nSome articles list React-Select as an example, but it comes with its own styles; it's customizable rather than headless. The opposite approach is a styled library such as Material UI: faster to start with, harder to make look different."
+    },
+    {
+      "id": "q418",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "What is good practice for accessibility (a11y) in React?",
+      "options": [
+        "Use <div> elements with an onClick and a role, support the keyboard by adding tabIndex, and avoid native controls",
+        "Use semantic elements such as <button> and <label for>, remove focus outlines, and add an ARIA role to every element",
+        "Use semantic elements such as <button> and <label htmlFor>, support the keyboard, and add ARIA only where HTML falls short",
+        "Use semantic elements such as <button> and <label htmlFor>, and move focus to the changed content after each re-render"
+      ],
+      "answerIndex": 2,
+      "explanation": "A native button brings focus, Enter/Space and a role for free. In JSX it's htmlFor, but aria-* attributes keep their hyphens.",
+      "details": "A ramp at the entrance helps wheelchair users, but also people with prams or suitcases. Accessible apps are better for everyone.\n\nA <div onClick> can't be reached with the Tab key and isn't announced as a button. <button> solves this without extra code.\n\nManage focus on purpose: move it into a dialog when it opens and back when it closes, not on each render. Use useId to connect labels and inputs, check colour contrast, and test with a keyboard and a screen reader. eslint-plugin-jsx-a11y finds simple mistakes. In many countries accessibility is also a legal requirement."
+    },
+    {
+      "id": "q419",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "medium",
+      "question": "What does React Testing Library recommend for testing components?",
+      "options": [
+        "Render the component, find elements by class name or test ID first, set their state directly, and check the internal values",
+        "Shallow-render the component, find its child components by type, call their props, and check that the right methods ran",
+        "Render the component, take a snapshot of the entire page for each state, and check that the HTML hasn't changed at all",
+        "Render the component, find elements as a user would, such as by role or label, interact with them, and check the visible result"
+      ],
+      "answerIndex": 3,
+      "explanation": "Prefer getByRole over getByTestId, and userEvent over fireEvent. Run it with Jest or Vitest. Shallow rendering is discouraged.",
+      "details": "Test a car by driving it, not by checking that a certain screw has turned. If you replace the engine and it still drives, the test should pass.\n\nrender(<Counter />); await user.click(screen.getByRole(\"button\", { name: \"Add\" })); expect(screen.getByText(\"1\")).toBeInTheDocument().\n\nTests that check internal state break with every refactoring, even when the app still works. getByRole also gives you a small accessibility check. The library wraps updates in act() for you. Mock at the network level, for example with MSW, instead of mocking your own Hooks."
+    },
+    {
+      "id": "q420",
+      "category": "react-qa",
+      "categoryName": "React Interview Q&A",
+      "difficulty": "easy",
+      "question": "How do unit, integration and end-to-end (E2E) tests differ in a React app?",
+      "options": [
+        "Unit tests check several components together, integration tests check one with real APIs, and E2E tests check the server's API only",
+        "Unit tests check one function or component, integration tests check several together, and E2E tests use the full app in a browser",
+        "Unit tests check one function or component, integration tests use the full app in a browser, and E2E tests check production logs",
+        "Unit tests check the user's view, integration tests check the types between modules, and E2E tests check one component in jsdom"
+      ],
+      "answerIndex": 1,
+      "explanation": "Unit and integration tests: Vitest or Jest with Testing Library. E2E: Playwright or Cypress, slower but closest to real use.",
+      "details": "Testing a bicycle: a unit test checks the bell, an integration test checks that pedals, chain and wheel work together, and an E2E test is riding to the shop.\n\nUnit: does formatPrice(5) give \"$5.00\"? Integration: does the form show an error when you submit it empty? E2E: can a user log in and see the dashboard?\n\nE2E tests give the most confidence, but they are slow and more likely to fail for unrelated reasons, so keep them for the most important flows. Many React teams put most of their effort into integration tests, because they find real bugs without being tied to implementation details."
     }
   ]
 }

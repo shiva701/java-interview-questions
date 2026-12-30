@@ -39,7 +39,7 @@ export const categories = dataset.meta.categories;
 export const OPTIONAL_FULL_TEST_CATEGORIES: readonly string[] = ['ibm-mq', 'banking'];
 
 /** Categories never part of the full test (practice them on their own). */
-export const NEVER_IN_FULL_TEST_CATEGORIES: readonly string[] = ['core-java-qa'];
+export const NEVER_IN_FULL_TEST_CATEGORIES: readonly string[] = ['core-java-qa', 'react-qa'];
 
 const categoryName = (id: string) => categories.find(c => c.id === id)?.name ?? id;
 

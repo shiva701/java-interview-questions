@@ -168,7 +168,7 @@ export function Home() {
 
       <footer className="stack" aria-labelledby="references-heading">
         <h2 id="references-heading">References</h2>
-        <p className="muted small">Some questions are based on these articles:</p>
+        <p className="muted small">Some questions are based on these sources:</p>
         <ul className="small">
           <li>
             <a
@@ -189,6 +189,22 @@ export function Home() {
               31 Java Backend Interview Questions for 6–10 Years Experience (Advanced Guide)
             </a>{' '}
             <span className="muted">— Stackademic</span>
+          </li>
+          <li>
+            <a
+              href="https://medium.com/@krishsurya1249/100-react-interview-question-and-answer-5bd834f42cbb"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              100+ React Interview Questions &amp; Answers (Ultimate 2026 Guide)
+            </a>{' '}
+            <span className="muted">— Krishnakumar, Medium</span>
+          </li>
+          <li>
+            <a href="https://react.dev" target="_blank" rel="noopener noreferrer">
+              React documentation
+            </a>{' '}
+            <span className="muted">— react.dev (answers checked against React 19)</span>
           </li>
         </ul>
       </footer>
